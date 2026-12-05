@@ -12,18 +12,16 @@
 
 **EvoDrive** is a self-evolving, VLA-agnostic skill harness that improves closed-loop autonomous driving safety **without retraining a single weight of the underlying driving VLA**.
 
-Instead of expensive, model-specific fine-tuning or static hand-crafted rules, EvoDrive wraps frozen driving VLAs (e.g., **SimLingo**, **SafeDriveVLA**) with:
-1. **Offline Skill Learning**: An offline multimodal Teacher (`Qwen3.6-27B`) inspects failure–expert pairs to synthesize verified 4-field open-vocabulary JSON driving skills (`when`, `what`, `until`, `safety`) or calibrated `ABSTAIN` labels, training a causal online Skill Policy (`Qwen3.5-4B` with language-only LoRA).
-2. **Online Harness-Guided Driving**: A zero-ground-truth perception-based trajectory verifier monitors nominal VLA plans and triggers structured skill guidance only when risk is detected, transferring across distinct VLAs via lightweight adapters.
-3. **Continual Self-Evolution**: Matched counterfactual replay, strict outcome verification, and Teacher review incrementally improve the Skill Policy from closed-loop experience while keeping all driving VLAs frozen.
+Instead of costly model-specific fine-tuning or rigid static rules, EvoDrive wraps frozen driving VLAs with three connected stages:
+1. **Offline Skill Learning**: Learns reusable, structured natural-language driving skills from historical failure–correction experiences.
+2. **Online Guided Driving**: Monitors risk at runtime and intervenes with structured guidance only when needed, transferring across distinct VLA families via lightweight adapters.
+3. **Continual Self-Evolution**: Improves the skill policy over time from verified closed-loop driving experience while keeping base driving VLAs completely frozen.
 
 <p align="center">
   <img src="assets/images/figure2.png" alt="EvoDrive Framework" width="100%" />
 </p>
 
-## Highlights on Bench2Drive
-
-Transferring our SimLingo-trained Skill Policy zero-shot onto **frozen SafeDriveVLA** improves all four official Bench2Drive metrics while keeping normal driving untouched:
+## Bench2Drive Highlights
 
 | Method | Paradigm | DS &uarr; | SR (%) &uarr; | Efficiency &uarr; | Comfortness &uarr; |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -32,13 +30,9 @@ Transferring our SimLingo-trained Skill Policy zero-shot onto **frozen SafeDrive
 | SparseDriveV2 | E2E | 89.15 | 70.00 | — | — |
 | **SafeDriveVLA + EvoDrive (Ours)** | **Frozen VLA + Skill Harness** | **90.45 (+2.29)** | **73.74 (+5.10)** | **265.62 (+1.11)** | **32.17 (+2.03)** |
 
-- **0.59% Skill Policy Query Rate**: Only 759 VLM queries across 127,927 driving ticks (zero overhead during normal driving).
-- **96.51% Verified Recovery Exit Rate**: 718 / 744 guided episodes cleanly return to normal driving.
-- **0% Dynamic-Actor Ground Truth**: Online trajectory verification runs strictly on onboard 3D perception, UKF localization, and static HD-map geometry.
+## Project Page & Closed-Loop Demos
 
-## Interactive Demos & Full Blog
-
-Visit the public project page for side-by-side CARLA closed-loop comparison videos, interactive charts, bilingual (EN/中文) explanations, and multi-turn skill learning walkthroughs:
+Visit the public project page for side-by-side CARLA closed-loop comparison videos, interactive charts, and bilingual (EN/中文) overview:
 
 👉 **https://jingzhengli.github.io/EvoDrive/**
 
