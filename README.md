@@ -17,10 +17,6 @@ Instead of costly model-specific fine-tuning or rigid static rules, EvoDrive wra
 2. **Online Guided Driving**: Monitors risk at runtime and intervenes with structured guidance only when needed, transferring across distinct VLA families via lightweight adapters.
 3. **Continual Self-Evolution**: Improves the skill policy over time from verified closed-loop driving experience while keeping base driving VLAs completely frozen.
 
-<p align="center">
-  <img src="assets/images/figure2.png" alt="EvoDrive Framework" width="100%" />
-</p>
-
 ## Bench2Drive Highlights
 
 | Method | Paradigm | DS &uarr; | SR (%) &uarr; | Efficiency &uarr; | Comfortness &uarr; |
