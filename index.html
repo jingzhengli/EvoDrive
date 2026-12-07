@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EvoDrive: Self-Evolving Skill Harness for Autonomous Driving VLAs</title>
-  <meta name="description" content="EvoDrive wraps frozen autonomous driving Vision-Language-Action (VLA) models with a learnable, self-evolving skill harness to improve closed-loop driving safety." />
+  <meta name="description" content="EvoDrive wraps frozen autonomous driving Vision-Language-Action (VLA) models with a learnable, self-evolving Skill Policy and perception-based trajectory verifier." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -20,9 +20,10 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#motivation" data-en="Motivation" data-zh="研究动机">Motivation</a>
-        <a href="#overview" data-en="Overview" data-zh="方法概览">Overview</a>
-        <a href="#results" data-en="Results" data-zh="实验效果">Results</a>
-        <a href="#demos" data-en="Demos" data-zh="闭环演示">Demos</a>
+        <a href="#method" data-en="Method" data-zh="核心方法">Method</a>
+        <a href="#results" data-en="Results" data-zh="实验结果">Results</a>
+        <a href="#demos" data-en="Failure → Success Demos" data-zh="失败→进化成功演示">Failure &rarr; Success Demos</a>
+        <a href="#examples" data-en="Skill Cases" data-zh="技能案例">Skill Cases</a>
         <a href="#bibtex" data-en="Cite" data-zh="引用">Cite</a>
       </nav>
       <div class="nav-actions">
@@ -42,8 +43,8 @@
         <h1 class="hero-title">
           <span class="gradient-text">EvoDrive</span>: Self-Evolving Skill Harness for Autonomous Driving VLAs
         </h1>
-        <p class="hero-subtitle" data-en="Making autonomous driving VLAs safer in complex and long-tail scenarios—externally, without retraining a single weight of the underlying driving model." data-zh="无需重训底层驾驶模型，通过外部可学习、自进化的技能护栏，显著提升自动驾驶 VLA 在复杂交互与长尾场景下的闭环安全性。">
-          Making autonomous driving VLAs safer in complex and long-tail scenarios—externally, without retraining a single weight of the underlying driving model.
+        <p class="hero-subtitle" data-en="Improving closed-loop driving safety and interactive decision-making externally—without retraining a single weight of the underlying driving VLA." data-zh="完全冻结底层驾驶 VLA 权重，通过外部可学习的技能策略、物理验证护栏与闭环自进化机制，显著提升自动驾驶在复杂交互与长尾场景下的安全性。">
+          Improving closed-loop driving safety and interactive decision-making externally—without retraining a single weight of the underlying driving VLA.
         </p>
 
         <div class="author-row">
@@ -55,8 +56,8 @@
         </div>
 
         <div class="hero-cta">
-          <a href="#demos" class="btn btn-primary" data-en="Watch Closed-Loop Demos" data-zh="观看闭环对比演示">Watch Closed-Loop Demos</a>
-          <a href="#results" class="btn btn-secondary" data-en="Bench2Drive Results" data-zh="Bench2Drive 实验效果">Bench2Drive Results</a>
+          <a href="#demos" class="btn btn-primary" data-en="Watch Failure → Success Demos" data-zh="观看失败→进化成功演示">Watch Failure &rarr; Success Demos</a>
+          <a href="#results" class="btn btn-secondary" data-en="Bench2Drive Results" data-zh="Bench2Drive 实验结果">Bench2Drive Results</a>
           <a href="https://github.com/jingzhengli/EvoDrive" class="btn btn-ghost" target="_blank" rel="noopener" data-en="GitHub Repository" data-zh="GitHub 仓库">GitHub Repository</a>
         </div>
 
@@ -64,23 +65,23 @@
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-value">90.45 <span class="kpi-delta">+2.29</span></div>
-            <div class="kpi-label" data-en="Bench2Drive Driving Score" data-zh="Bench2Drive 驾驶综合得分">Bench2Drive Driving Score</div>
-            <div class="kpi-sub" data-en="Outperforms standalone VLA & E2E models" data-zh="超越主流单模型 VLA 与端到端基线">Outperforms standalone VLA &amp; E2E models</div>
+            <div class="kpi-label" data-en="Bench2Drive Driving Score" data-zh="Bench2Drive 驾驶综合得分 (DS)">Bench2Drive Driving Score</div>
+            <div class="kpi-sub" data-en="Outperforms standalone VLA & E2E baselines" data-zh="超越主流单模型 VLA 与端到端基线">Outperforms standalone VLA &amp; E2E baselines</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-value">73.74% <span class="kpi-delta">+5.10 pp</span></div>
-            <div class="kpi-label" data-en="Closed-Loop Success Rate" data-zh="闭环任务成功率">Closed-Loop Success Rate</div>
-            <div class="kpi-sub" data-en="Substantial safety gain on frozen VLA" data-zh="在冻结 VLA 上实现显著安全性提升">Substantial safety gain on frozen VLA</div>
+            <div class="kpi-label" data-en="Closed-Loop Success Rate" data-zh="闭环任务成功率 (SR)">Closed-Loop Success Rate</div>
+            <div class="kpi-sub" data-en="99.77% Route Completion on frozen VLA" data-zh="冻结 VLA 下实现 99.77% 路线完成率">99.77% Route Completion on frozen VLA</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">&lt; 1%</div>
-            <div class="kpi-label" data-en="Intervention Overhead" data-zh="按需触发开销">Intervention Overhead</div>
-            <div class="kpi-sub" data-en="Activates only under risk; normal driving untouched" data-zh="仅高风险时触发，常规驾驶零额外干扰">Activates only under risk; normal driving untouched</div>
+            <div class="kpi-value">100% <span class="kpi-delta">0.59% query</span></div>
+            <div class="kpi-label" data-en="Collision-Route Recall" data-zh="碰撞路线风险检出率">Collision-Route Recall</div>
+            <div class="kpi-sub" data-en="33/33 flagged · Only +8.9% wall-time overhead" data-zh="33/33 全部检出 · 仅 +8.9% 综合耗时开销">33/33 flagged · Only +8.9% wall-time overhead</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-value">0%</div>
-            <div class="kpi-label" data-en="VLA Weights Retrained" data-zh="底层 VLA 参数重训">VLA Weights Retrained</div>
-            <div class="kpi-sub" data-en="Plug-and-play & transferable across VLA families" data-zh="即插即用，支持跨 VLA 模型零样本迁移">Plug-and-play &amp; transferable across VLA families</div>
+            <div class="kpi-label" data-en="VLA Weights Retrained" data-zh="驾驶 VLA 参数重训比例">VLA Weights Retrained</div>
+            <div class="kpi-sub" data-en="Zero-shot transfer across SimLingo → SafeDriveVLA" data-zh="SimLingo 训练策略零样本迁移至 SafeDriveVLA">Zero-shot transfer across SimLingo &rarr; SafeDriveVLA</div>
           </div>
         </div>
       </div>
@@ -91,83 +92,162 @@
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-en="01 · Motivation" data-zh="01 · 研究动机">01 · Motivation</span>
-          <h2 data-en="Why a Self-Evolving External Skill Harness?" data-zh="为什么需要外部自进化技能护栏？">
-            Why a Self-Evolving External Skill Harness?
+          <h2 data-en="Why Wrap Frozen Driving VLAs with a Self-Evolving Skill Harness?" data-zh="为什么需要面向冻结 VLA 的自进化技能护栏？">
+            Why Wrap Frozen Driving VLAs with a Self-Evolving Skill Harness?
           </h2>
-          <p class="section-desc" data-en="Even strong Vision-Language-Action (VLA) driving models still make unsafe mistakes in rare interactive and long-tail traffic. Existing solutions force a trade-off between costly retraining and rigid static rules." data-zh="即使是目前领先的自动驾驶 VLA 模型，在罕见交互与长尾场景下依然会出现安全失误。现有方案往往只能在“高成本重训”与“僵化静态规则”之间二选一。">
-            Even strong Vision-Language-Action (VLA) driving models still make unsafe mistakes in rare interactive and long-tail traffic. Existing solutions force a trade-off between costly retraining and rigid static rules.
+          <p class="section-desc" data-en="Vision-Language-Action (VLA) models unify perception, reasoning, and planning, yet still commit unsafe mistakes in rare interactive traffic and long-tail scenarios. Existing paradigms leave a critical gap between costly retraining and static rule-based monitors." data-zh="视觉-语言-动作（VLA）模型将感知、语义推理与规划统一起来，但在罕见交互交通和长尾高风险场景中仍会出现安全失误。现有方案在“昂贵重训”与“静态规则监控”之间存在明显断层。">
+            Vision-Language-Action (VLA) models unify perception, reasoning, and planning, yet still commit unsafe mistakes in rare interactive traffic and long-tail scenarios. Existing paradigms leave a critical gap between costly retraining and static rule-based monitors.
           </p>
         </div>
 
         <div class="three-col">
           <div class="info-card card-red">
-            <div class="card-badge badge-red" data-en="Standalone VLA" data-zh="单体 VLA 模型">Standalone VLA</div>
-            <h3 data-en="Costly & Model-Specific Retraining" data-zh="重训成本高、难以持续迭代">Costly &amp; Model-Specific Retraining</h3>
-            <p data-en="Fixing recurring errors directly in a deployed VLA is expensive, tied to one architecture, and risks degrading already reliable normal driving." data-zh="直接在已部署的 VLA 内部修复错误不仅训练昂贵、绑定单一架构，还容易影响原本稳定的常规驾驶能力。">
-              Fixing recurring errors directly in a deployed VLA is expensive, tied to one architecture, and risks degrading already reliable normal driving.
+            <div class="card-badge badge-red" data-en="Paradigm A · Standalone VLA" data-zh="范式 A · 单体端到端 VLA">Paradigm A · Standalone VLA</div>
+            <h3 data-en="Costly & Fragile Retraining" data-zh="重训成本高、易破坏常规驾驶">Costly &amp; Fragile Retraining</h3>
+            <p data-en="Fixing recurring corner-case failures directly in a deployed VLA requires expensive, model-specific fine-tuning that risks degrading already reliable normal driving and cannot be iterated rapidly after deployment." data-zh="直接在已部署的 VLA 内部修复长尾错误需要高昂的模型特定微调，既容易导致常规驾驶性能退化，也难以在部署后持续快速迭代。">
+              Fixing recurring corner-case failures directly in a deployed VLA requires expensive, model-specific fine-tuning that risks degrading already reliable normal driving and cannot be iterated rapidly after deployment.
             </p>
           </div>
           <div class="info-card card-amber">
-            <div class="card-badge badge-amber" data-en="Alerts & Static Harnesses" data-zh="风险预警与静态规则护栏">Alerts &amp; Static Harnesses</div>
-            <h3 data-en="Warn Without Learning to Recover" data-zh="只预警或依赖固定规则">Warn Without Learning to Recover</h3>
-            <p data-en="Runtime risk monitors alert on hazards without guiding safe recovery, while static harnesses depend on fixed rules that cannot improve from experience." data-zh="风险监控仅发出告警却不知道如何脱险；静态护栏依赖预设规则与固定技能库，无法从新场景经验中进化。">
-              Runtime risk monitors alert on hazards without guiding safe recovery, while static harnesses depend on fixed rules that cannot improve from experience.
+            <div class="card-badge badge-amber" data-en="Paradigm B · Alerts & Static Harnesses" data-zh="范式 B · 风险预警与静态规则护栏">Paradigm B · Alerts &amp; Static Harnesses</div>
+            <h3 data-en="Alert-Only or Non-Learnable Rules" data-zh="只预警不决策，或依赖固定规则">Alert-Only or Non-Learnable Rules</h3>
+            <p data-en="External risk monitors (e.g., ROAR, RiskProp) warn about hazards without guiding recovery. Static harnesses (e.g., AutoAgent0, ROSE-Drive) rely on hand-crafted rules or fixed skill libraries that cannot learn from new failures." data-zh="风险预警方法（如 ROAR、RiskProp）只能发出警告却不知道如何脱险；静态护栏（如 AutoAgent0、ROSE-Drive）依赖人工规则或固定技能库，无法从新失败中持续学习。">
+              External risk monitors (e.g., ROAR, RiskProp) warn about hazards without guiding recovery. Static harnesses (e.g., AutoAgent0, ROSE-Drive) rely on hand-crafted rules or fixed skill libraries that cannot learn from new failures.
             </p>
           </div>
           <div class="info-card card-teal">
-            <div class="card-badge badge-teal" data-en="EvoDrive (Ours)" data-zh="EvoDrive（本文方法）">EvoDrive (Ours)</div>
-            <h3 data-en="Learnable, Transferable & Self-Evolving" data-zh="可学习、可迁移、可持续进化">Learnable, Transferable &amp; Self-Evolving</h3>
-            <p data-en="EvoDrive keeps driving VLAs completely frozen, learns reusable language driving skills from experience, guides safe recovery on demand, and evolves continually." data-zh="EvoDrive 完全冻结底层 VLA，从历史经验中学习可复用的语言驾驶技能，按需引导安全脱险，并在闭环中持续自我进化。">
-              EvoDrive keeps driving VLAs completely frozen, learns reusable language driving skills from experience, guides safe recovery on demand, and evolves continually.
+            <div class="card-badge badge-teal" data-en="Paradigm C · EvoDrive (Ours)" data-zh="范式 C · EvoDrive（本文方法）">Paradigm C · EvoDrive (Ours)</div>
+            <h3 data-en="Learnable, VLA-Agnostic Skill Harness" data-zh="可学习、跨模型、自进化的技能护栏">Learnable, VLA-Agnostic Skill Harness</h3>
+            <p data-en="EvoDrive keeps driving VLAs strictly frozen, learns a multimodal Skill Policy from historical failure–expert pairs, guides the vehicle via structured natural language under physical verification, and continually evolves from closed-loop experience." data-zh="EvoDrive 严格冻结驾驶 VLA 权重，从历史失败-专家配对轨迹中学习多模态技能策略，在物理验证触发时输出结构化语言引导，并基于闭环验证结果持续自我进化。">
+              EvoDrive keeps driving VLAs strictly frozen, learns a multimodal Skill Policy from historical failure–expert pairs, guides the vehicle via structured natural language under physical verification, and continually evolves from closed-loop experience.
             </p>
           </div>
         </div>
 
         <figure class="paper-figure">
           <img src="assets/images/figure1.png" alt="Comparison of Standalone VLA, External Warning / Static Harness, and EvoDrive" class="zoomable" />
-          <figcaption data-en="Figure 1. Paradigm comparison: EvoDrive bridges the gap between costly VLA retraining and static runtime monitors with a learnable, self-evolving skill harness." data-zh="图 1. 范式对比：EvoDrive 兼顾冻结 VLA 的低成本部署与可学习、可进化的主动安全引导能力。">
-            <strong>Figure 1.</strong> Paradigm comparison: EvoDrive bridges the gap between costly VLA retraining and static runtime monitors with a learnable, self-evolving skill harness.
+          <figcaption data-en="Figure 1. Three paradigms for improving VLA-based autonomous driving. EvoDrive moves beyond alert-only monitors and static rule harnesses by wrapping frozen VLAs with a learnable, transferable, and self-evolving Skill Policy." data-zh="图 1. 提升 VLA 自动驾驶安全性的三种范式对比。EvoDrive 突破了仅预警与静态规则护栏的局限，为冻结 VLA 引入可学习、可迁移、可自进化的外部技能策略。">
+            <strong>Figure 1.</strong> Three paradigms for improving VLA-based autonomous driving. EvoDrive moves beyond alert-only monitors and static rule harnesses by wrapping frozen VLAs with a learnable, transferable, and self-evolving Skill Policy.
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- High-Level Method Overview -->
-    <section id="overview" class="section section-alt">
+    <!-- Method Section -->
+    <section id="method" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-en="02 · Method Overview" data-zh="02 · 方法概览">02 · Method Overview</span>
-          <h2 data-en="Learn Offline · Guide Online · Evolve Continually" data-zh="离线学习技能 · 在线按需引导 · 闭环持续进化">
-            Learn Offline · Guide Online · Evolve Continually
+          <span class="section-tag" data-en="02 · Method" data-zh="02 · 核心方法">02 · Method</span>
+          <h2 data-en="Three-Stage Architecture: Learn Offline, Guide Online, Evolve Continually" data-zh="三阶段统一框架：离线技能学习 · 在线验证引导 · 持续闭环自进化">
+            Three-Stage Architecture: Learn Offline, Guide Online, Evolve Continually
           </h2>
-          <p class="section-desc" data-en="By decoupling high-level driving skill generation from low-level trajectory planning, EvoDrive acts as a plug-and-play safety and decision layer across different driving VLAs." data-zh="通过将高层驾驶技能决策与底层轨迹规划解耦，EvoDrive 可作为即插即用的外部安全与决策增强层，无缝适配不同架构的驾驶 VLA。">
-            By decoupling high-level driving skill generation from low-level trajectory planning, EvoDrive acts as a plug-and-play safety and decision layer across different driving VLAs.
+          <p class="section-desc" data-en="By decoupling high-level structured skill generation (G_φ) from low-level trajectory planning (F_θ), EvoDrive plugs into different driving VLAs through lightweight adapters without modifying a single driving-model weight." data-zh="通过将高层结构化技能生成（G_φ）与底层轨迹规划（F_θ）解耦，EvoDrive 仅需轻量级适配器即可即插即用地接入不同架构的冻结驾驶 VLA。">
+            By decoupling high-level structured skill generation (<em>G<sub>&phi;</sub></em>) from low-level trajectory planning (<em>F<sub>&theta;</sub></em>), EvoDrive plugs into different driving VLAs through lightweight adapters without modifying a single driving-model weight.
           </p>
         </div>
 
+        <figure class="paper-figure">
+          <img src="assets/images/figure2.png" alt="EvoDrive three-stage architecture overview" class="zoomable" />
+          <figcaption data-en="Figure 2. Overview of the EvoDrive three-stage architecture: (1) Offline Skill Learning from failure–expert pairs via multimodal Teacher annotation and LoRA SFT; (2) Online Harness-Guided Driving with perception-based trajectory verification, VLA adapters, and verified motion-primitive fallback; (3) Continual Self-Evolution via matched counterfactual replay." data-zh="图 2. EvoDrive 三阶段架构总览：（1）基于失败-专家配对数据与离线多模态教师标注的离线技能学习；（2）基于无真值感知轨迹验证器、轻量适配器与物理验证兜底的在线引导驾驶；（3）基于配对反事实回放的持续自进化闭环。">
+            <strong>Figure 2.</strong> Overview of the EvoDrive three-stage architecture: (1) Offline Skill Learning from failure–expert pairs via multimodal Teacher annotation and LoRA SFT; (2) Online Harness-Guided Driving with perception-based trajectory verification, VLA adapters, and verified motion-primitive fallback; (3) Continual Self-Evolution via matched counterfactual replay.
+          </figcaption>
+        </figure>
+
+        <!-- Stage Details Grid -->
         <div class="stage-grid">
           <div class="stage-card">
             <div class="stage-num">Stage 1</div>
-            <h3 data-en="Offline Skill Learning" data-zh="离线技能学习">Offline Skill Learning</h3>
-            <p class="stage-text" data-en="Distills historical driving failures and expert corrections into concise, structured natural-language skills—teaching the Skill Policy both how to guide recovery and when to abstain." data-zh="从历史失败与专家纠偏经验中提炼简洁、结构化的自然语言驾驶技能，使技能策略同时学会“如何安全脱险”与“何时无需干预”。">
-              Distills historical driving failures and expert corrections into concise, structured natural-language skills—teaching the Skill Policy both how to guide recovery and when to abstain.
-            </p>
+            <h3 data-en="Offline Skill Learning" data-zh="阶段一：离线技能学习">Offline Skill Learning</h3>
+            <ul>
+              <li data-en="Curated across 10 CARLA maps & 30 scenario types with a strict 75m geographic exclusion buffer from Bench2Drive & Fail2Drive test routes." data-zh="覆盖 10 张 CARLA 地图与 30 类交互场景，并与 Bench2Drive / Fail2Drive 测试路线严格保持 75m 空间隔离，杜绝数据泄漏。">
+                Curated across <strong>10 CARLA maps &amp; 30 scenario types</strong> with a strict 75m geographic exclusion buffer from Bench2Drive &amp; Fail2Drive test routes.
+              </li>
+              <li data-en="Offline multimodal Teacher (Qwen3.6-27B) inspects failure–expert pairs to synthesize verified 4-field open-vocabulary JSON skills or calibrated ABSTAIN decisions." data-zh="离线多模态教师模型（Qwen3.6-27B）对比失败轨迹与专家纠偏轨迹，生成经过视觉一致性审查的四字段结构化 JSON 技能或校准后的 ABSTAIN 弃权标签。">
+                Offline multimodal Teacher (<strong>Qwen3.6-27B</strong>) inspects failure–expert pairs to synthesize verified 4-field open-vocabulary JSON skills or calibrated <code>ABSTAIN</code> decisions.
+              </li>
+              <li data-en="Online Skill Policy (Qwen3.5-4B) is fine-tuned with language-only LoRA (vision encoder frozen) on 473 multi-turn trajectories (1,050 verified turns) using strictly causal onboard inputs." data-zh="在线技能策略（Qwen3.5-4B）采用仅语言 LoRA 微调（冻结视觉编码器），在 473 条完整多轮轨迹（1,050 个决策轮次）上仅使用因果历史/当前车载观测进行训练。">
+                Online Skill Policy (<strong>Qwen3.5-4B</strong>) is fine-tuned with <strong>language-only LoRA</strong> on 473 multi-turn trajectories (1,050 verified turns) using strictly causal onboard inputs.
+              </li>
+            </ul>
           </div>
 
           <div class="stage-card">
             <div class="stage-num">Stage 2</div>
-            <h3 data-en="Online Guided Driving" data-zh="在线引导驾驶">Online Guided Driving</h3>
-            <p class="stage-text" data-en="Monitors nominal VLA plans at runtime using onboard perception. Normal driving runs untouched; when risk is detected, structured skill guidance steers the frozen VLA safely back to normal driving." data-zh="基于车载感知实时监测标称规划风险：常规驾驶零干扰；检测到高风险时按需注入结构化技能引导，待安全后平稳交还控制权。">
-              Monitors nominal VLA plans at runtime using onboard perception. Normal driving runs untouched; when risk is detected, structured skill guidance steers the frozen VLA safely back to normal driving.
-            </p>
+            <h3 data-en="Online Harness-Guided Driving" data-zh="阶段二：在线验证与引导驾驶">Online Harness-Guided Driving</h3>
+            <ul>
+              <li data-en="Zero-ground-truth perception verifier (V) combines a frozen 5Hz multi-sensor 3D detector, UKF localization, and static HD-map checks with 1.5s kinematic rollouts." data-zh="无仿真器真值依赖的感知轨迹验证器（V）：融合冻结多传感器 3D 检测、UKF 自车定位与静态高精地图，进行 1.5 秒运动学前向推演。">
+                <strong>Zero-ground-truth perception verifier</strong> combines a frozen 5Hz multi-sensor 3D detector, UKF localization, and static HD-map checks with 1.5s kinematic rollouts.
+              </li>
+              <li data-en="Two-state controller (NORMAL ↔ GUIDED): nominal driving runs untouched; on risk rejection, G_φ generates structured guidance cached for 5.0s TTL until 3 consecutive safe nominal passes restore normal driving." data-zh="双状态控制器（NORMAL ↔ GUIDED）：常规驾驶零干预；一旦验证器拒绝标称轨迹即切入引导模式并缓存技能（TTL=5.0s），直至连续 3 次标称轨迹安全通过才平稳退出。">
+                Two-state controller (<code>NORMAL</code> &harr; <code>GUIDED</code>): nominal driving runs untouched; on risk rejection, <em>G<sub>&phi;</sub></em> generates structured guidance (5.0s TTL) until 3 consecutive safe nominal passes restore normal driving.
+              </li>
+              <li data-en="VLA-agnostic adapters (A_j) steer SimLingo & SafeDriveVLA via language while preserving route anchors, falling back to skill-aligned verified motion primitives only when text hits a frozen VLA's braking or reverse limit." data-zh="轻量级跨模型适配器（A_j）保持原始导航锚点不变并适配 SimLingo / SafeDriveVLA；当冻结 VLA 无法仅靠语言完成急刹或倒车时，无缝启用同一验证器把关的技能对齐运动基元兜底。">
+                <strong>VLA-agnostic adapters</strong> steer SimLingo &amp; SafeDriveVLA via language, falling back to skill-aligned verified motion primitives only when text hits a frozen VLA's braking or reverse limit.
+              </li>
+            </ul>
           </div>
 
           <div class="stage-card">
             <div class="stage-num">Stage 3</div>
-            <h3 data-en="Continual Self-Evolution" data-zh="持续闭环自进化">Continual Self-Evolution</h3>
-            <p class="stage-text" data-en="Verifies the real closed-loop benefit of guided interventions against matched unguided rollouts, selectively updating only the Skill Policy so safety improves continuously while base VLAs stay frozen." data-zh="通过闭环对比验证每次引导干预的真实安全收益，仅筛选有效正样本增量更新外部技能策略，在冻结底层 VLA 的同时实现能力持续提升。">
-              Verifies the real closed-loop benefit of guided interventions against matched unguided rollouts, selectively updating only the Skill Policy so safety improves continuously while base VLAs stay frozen.
+            <h3 data-en="Continual Self-Evolution" data-zh="阶段三：闭环持续自进化">Continual Self-Evolution</h3>
+            <ul>
+              <li data-en="Matched counterfactual replay branches two identical-prefix rollouts from the exact trigger state: Arm 1 (unguided baseline) vs. Arm 2 (skill-guided) to isolate true causal benefit." data-zh="配对反事实回放：从完全一致的触发前缀分支出双臂推演（无技能基线 vs. 技能引导），精确剥离策略的真实因果收益。">
+                <strong>Matched counterfactual replay</strong> branches two identical-prefix rollouts from the exact trigger state (unguided vs. guided) to isolate true causal benefit.
+              </li>
+              <li data-en="Strict offline outcome verification admits only episodes that resolve risk, preserve navigation, incur zero infractions, and strictly outperform the unguided arm." data-zh="严格离线结果验证：仅筛选真正化解风险、保持路线、零违章且收益显著高于基线的正样本进入经验池。">
+                Strict offline outcome verification admits only episodes that resolve risk, preserve navigation, incur zero infractions, and strictly outperform the unguided arm.
+              </li>
+              <li data-en="Automated Teacher review (with NEEDS_REPLAY guard against unverified edits) + incremental LoRA updates with D_0 replay and held-out validation gating prevent forgetting." data-zh="自动教师审核（配备 NEEDS_REPLAY 防篡改机制）配合 D_0 混合回放与独立验证集晋级门控，实现安全、不遗忘的持续进化。">
+                Automated Teacher review (with <code>NEEDS_REPLAY</code> guard) + incremental LoRA updates with <em>D<sub>0</sub></em> replay and validation gating prevent forgetting.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Stage 1 Pipeline + Structured Skill Schema Side-by-Side -->
+        <div class="two-col-method">
+          <figure class="paper-figure compact-figure">
+            <img src="assets/images/figure3.png" alt="Offline Teacher annotation and Student SFT pipeline" class="zoomable" />
+            <figcaption data-en="Figure 3. Stage 1 offline Teacher annotation and language-only LoRA fine-tuning pipeline." data-zh="图 3. 阶段一离线教师标注与学生模型语言 LoRA 微调流程。">
+              <strong>Figure 3.</strong> Stage 1 offline Teacher annotation and language-only LoRA fine-tuning pipeline.
+            </figcaption>
+          </figure>
+
+          <div class="schema-panel">
+            <div class="schema-header">
+              <span class="schema-title" data-en="Open-Vocabulary 4-Field Structured Skill Schema" data-zh="开放词汇四字段结构化技能规范">Open-Vocabulary 4-Field Structured Skill Schema</span>
+              <span class="schema-pill">JSON v1</span>
+            </div>
+            <p class="schema-note" data-en="Instead of restricting maneuvers to a fixed list of discrete skill IDs, G_φ outputs a validated 4-field natural-language skill (or explicit ABSTAIN when no intervention is warranted)." data-zh="不局限于固定离散技能编号，技能策略 G_φ 输出经过 Schema 校验的四字段自然语言引导（或在无需干预时显式输出 ABSTAIN）。">
+              Instead of restricting maneuvers to a fixed list of discrete skill IDs, <em>G<sub>&phi;</sub></em> outputs a validated 4-field natural-language skill (or explicit <code>ABSTAIN</code> when no intervention is warranted).
             </p>
+            <pre class="code-block"><code>{
+  <span class="k">"status"</span>: <span class="s">"GENERATE"</span>,   <span class="c">// or "ABSTAIN" with skill: null</span>
+  <span class="k">"skill"</span>: {
+    <span class="k">"when"</span>: <span class="s">"Lead vehicle decelerates sharply ahead; closing gap is short."</span>,
+    <span class="k">"what"</span>: <span class="s">"Hold the current lane and decelerate smoothly to a safe gap."</span>,
+    <span class="k">"until"</span>: <span class="s">"Lead vehicle stabilizes or clears and safe headway is restored."</span>,
+    <span class="k">"safety"</span>: [
+      <span class="s">"Avoid abrupt swerving into adjacent traffic."</span>,
+      <span class="s">"Preserve the original navigation route."</span>
+    ]
+  },
+  <span class="k">"abstain_reason"</span>: <span class="b">null</span>
+}</code></pre>
+            <div class="schema-highlights">
+              <div class="mini-stat">
+                <strong>473</strong>
+                <span data-en="Curated Trajectories" data-zh="精选多轮轨迹">Curated Trajectories</span>
+              </div>
+              <div class="mini-stat">
+                <strong>1,050</strong>
+                <span data-en="Verified Decision Turns" data-zh="验证决策轮次">Verified Decision Turns</span>
+              </div>
+              <div class="mini-stat">
+                <strong>739 / 311</strong>
+                <span data-en="GENERATE / ABSTAIN" data-zh="生成 / 弃权分布">GENERATE / ABSTAIN</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -177,19 +257,19 @@
     <section id="results" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag" data-en="03 · Experimental Results" data-zh="03 · 实验效果">03 · Experimental Results</span>
-          <h2 data-en="Strong Closed-Loop Gains on Bench2Drive" data-zh="Bench2Drive 闭环驾驶全面提升">
-            Strong Closed-Loop Gains on Bench2Drive
+          <span class="section-tag" data-en="03 · Experimental Results" data-zh="03 · 实验结果">03 · Experimental Results</span>
+          <h2 data-en="Closed-Loop Performance & Runtime Advantages on Bench2Drive" data-zh="Bench2Drive 闭环性能与运行效率优势">
+            Closed-Loop Performance &amp; Runtime Advantages on Bench2Drive
           </h2>
-          <p class="section-desc" data-en="Plugged directly onto frozen SafeDriveVLA via zero-shot cross-VLA transfer, EvoDrive lifts Driving Score to 90.45 (+2.29) and Success Rate to 73.74% (+5.10 pp), improving all four official metrics simultaneously." data-zh="无需重训底层模型，通过跨 VLA 零样本迁移直接挂载到冻结的 SafeDriveVLA 上，EvoDrive 将 Bench2Drive 驾驶综合得分提升至 90.45（+2.29），闭环成功率提升至 73.74%（+5.10 pp），四项官方指标全面领先。">
-            Plugged directly onto frozen SafeDriveVLA via zero-shot cross-VLA transfer, EvoDrive lifts Driving Score to <strong>90.45 (+2.29)</strong> and Success Rate to <strong>73.74% (+5.10 pp)</strong>, improving all four official metrics simultaneously.
+          <p class="section-desc" data-en="Transferring our SimLingo-trained Skill Policy zero-shot onto frozen SafeDriveVLA improves all four official Bench2Drive metrics—achieving 90.45 Driving Score (+2.29) and 73.74% Success Rate (+5.10 pp) with 100% collision-route recall and only +8.9% amortized overhead." data-zh="将基于 SimLingo 轨迹训练的技能策略零样本迁移至冻结的 SafeDriveVLA，在完全不修改底层权重的前提下全面提升 Bench2Drive 四项官方指标，取得 90.45 驾驶得分（+2.29）与 73.74% 成功率（+5.10 pp），同时保持 100% 碰撞路线检出率与仅 +8.9% 综合耗时开销。">
+            Transferring our SimLingo-trained Skill Policy zero-shot onto frozen SafeDriveVLA improves all four official Bench2Drive metrics—achieving <strong>90.45 Driving Score (+2.29)</strong> and <strong>73.74% Success Rate (+5.10 pp)</strong> with <strong>100% collision-route recall</strong> and only <strong>+8.9% amortized overhead</strong>.
           </p>
         </div>
 
         <!-- Visual Bar Comparison Chart -->
         <div class="chart-card">
           <div class="chart-header">
-            <h3 data-en="Bench2Drive Comparison: Driving Score (DS) & Success Rate (SR %)" data-zh="Bench2Drive 核心指标对比：驾驶得分 (DS) 与成功率 (SR %)">
+            <h3 data-en="Bench2Drive Comparison: Driving Score (DS) & Success Rate (SR %)" data-zh="Bench2Drive 核心指标对比：驾驶综合得分 (DS) 与任务成功率 (SR %)">
               Bench2Drive Comparison: Driving Score (DS) &amp; Success Rate (SR %)
             </h3>
             <div class="chart-legend">
@@ -234,10 +314,24 @@
               </div>
             </div>
             <div class="bar-row">
+              <div class="bar-label">MindDrive <span class="tag-sm">VLA</span></div>
+              <div class="bar-tracks">
+                <div class="track"><div class="fill fill-ds muted" style="width: 78.04%"><span>78.04</span></div></div>
+                <div class="track"><div class="fill fill-sr muted" style="width: 55.09%"><span>55.09%</span></div></div>
+              </div>
+            </div>
+            <div class="bar-row">
               <div class="bar-label">ORION <span class="tag-sm">VLA</span></div>
               <div class="bar-tracks">
                 <div class="track"><div class="fill fill-ds muted" style="width: 77.74%"><span>77.74</span></div></div>
                 <div class="track"><div class="fill fill-sr muted" style="width: 54.62%"><span>54.62%</span></div></div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">DriveMoE <span class="tag-sm">VLA</span></div>
+              <div class="bar-tracks">
+                <div class="track"><div class="fill fill-ds muted" style="width: 74.22%"><span>74.22</span></div></div>
+                <div class="track"><div class="fill fill-sr muted" style="width: 48.64%"><span>48.64%</span></div></div>
               </div>
             </div>
             <div class="bar-row">
@@ -250,7 +344,7 @@
           </div>
         </div>
 
-        <!-- Compact Metrics Table -->
+        <!-- Detailed Metrics Table -->
         <div class="table-wrap">
           <table class="results-table">
             <thead>
@@ -265,7 +359,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>UniAD</td>
+                <td>UniAD (CVPR 2023)</td>
                 <td>E2E</td>
                 <td>45.81</td>
                 <td>16.36</td>
@@ -273,7 +367,39 @@
                 <td>43.58</td>
               </tr>
               <tr>
-                <td>ORION</td>
+                <td>VAD (ICCV 2023)</td>
+                <td>E2E</td>
+                <td>42.35</td>
+                <td>15.00</td>
+                <td>157.94</td>
+                <td>46.01</td>
+              </tr>
+              <tr>
+                <td>SparseDriveV2 (2026)</td>
+                <td>E2E</td>
+                <td>89.15</td>
+                <td>70.00</td>
+                <td>199.84</td>
+                <td>18.32</td>
+              </tr>
+              <tr>
+                <td>ReCogDrive (2026)</td>
+                <td>VLA</td>
+                <td>71.36</td>
+                <td>45.45</td>
+                <td>138.18</td>
+                <td>17.45</td>
+              </tr>
+              <tr>
+                <td>DriveMoE (2026)</td>
+                <td>VLA</td>
+                <td>74.22</td>
+                <td>48.64</td>
+                <td>175.96</td>
+                <td>15.31</td>
+              </tr>
+              <tr>
+                <td>ORION (2025)</td>
                 <td>VLA</td>
                 <td>77.74</td>
                 <td>54.62</td>
@@ -281,7 +407,7 @@
                 <td>17.38</td>
               </tr>
               <tr>
-                <td>AutoVLA</td>
+                <td>AutoVLA (2025)</td>
                 <td>VLA</td>
                 <td>78.84</td>
                 <td>57.73</td>
@@ -289,7 +415,7 @@
                 <td>39.33</td>
               </tr>
               <tr>
-                <td>SimLingo</td>
+                <td>SimLingo (CVPR 2025)</td>
                 <td>VLA</td>
                 <td>85.07</td>
                 <td>67.27</td>
@@ -297,23 +423,15 @@
                 <td>33.67</td>
               </tr>
               <tr>
-                <td>SafeDriveVLA</td>
+                <td>SafeDriveVLA (2026)</td>
                 <td>VLA</td>
                 <td>88.16</td>
                 <td>68.64</td>
                 <td>264.51</td>
                 <td>30.14</td>
               </tr>
-              <tr>
-                <td>SparseDriveV2</td>
-                <td>E2E</td>
-                <td>89.15</td>
-                <td>70.00</td>
-                <td>—</td>
-                <td>—</td>
-              </tr>
               <tr class="row-ours">
-                <td><strong>SafeDriveVLA + EvoDrive (Ours)</strong></td>
+                <td><strong>SafeDriveVLA + EvoDrive (Ours)<sup>*</sup></strong></td>
                 <td><strong>Frozen VLA + Skill Harness</strong></td>
                 <td><strong>90.45</strong> <span class="delta-inline">+2.29</span></td>
                 <td><strong>73.74</strong> <span class="delta-inline">+5.10</span></td>
@@ -322,122 +440,257 @@
               </tr>
             </tbody>
           </table>
-        </div>
-
-        <!-- Three Concise Takeaways -->
-        <div class="three-col" style="margin-bottom: 0;">
-          <div class="info-card">
-            <h3 data-en="Cross-VLA Transfer" data-zh="跨模型零样本迁移">Cross-VLA Transfer</h3>
-            <p data-en="A single Skill Policy transfers zero-shot across distinct VLA architectures (SimLingo → SafeDriveVLA) by swapping only a lightweight adapter." data-zh="同一套技能策略仅需更换轻量级适配器，即可在不同驾驶 VLA 架构间实现零样本迁移。">
-              A single Skill Policy transfers zero-shot across distinct VLA architectures (SimLingo &rarr; SafeDriveVLA) by swapping only a lightweight adapter.
-            </p>
-          </div>
-          <div class="info-card">
-            <h3 data-en="Balanced Multi-Ability Safety" data-zh="多场景均衡提升">Balanced Multi-Ability Safety</h3>
-            <p data-en="Delivers strong closed-loop reliability across Emergency Braking (84.5%), Overtaking (81.0%), Traffic Signs (77.5%), and Merging (63.6%)." data-zh="在紧急制动（84.5%）、超车绕行（81.0%）、交通标识（77.5%）及汇入交互（63.6%）等多类能力上表现稳健。">
-              Delivers strong closed-loop reliability across Emergency Braking (84.5%), Overtaking (81.0%), Traffic Signs (77.5%), and Merging (63.6%).
-            </p>
-          </div>
-          <div class="info-card">
-            <h3 data-en="Minimal Runtime Overhead" data-zh="极低运行开销">Minimal Runtime Overhead</h3>
-            <p data-en="Intervenes only when risk is detected (< 1% of steps) and cleanly hands control back to nominal driving, preserving both efficiency and comfort." data-zh="仅在检测到高风险时按需介入（&lt; 1% 调用率），安全后平稳交还控制权，兼顾通行效率与舒适度。">
-              Intervenes only when risk is detected (&lt; 1% of steps) and cleanly hands control back to nominal driving, preserving both efficiency and comfort.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Closed-Loop Video Demos Section -->
-    <section id="demos" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag" data-en="04 · Closed-Loop Demos" data-zh="04 · 闭环对比演示">04 · Closed-Loop Demos</span>
-          <h2 data-en="Side-by-Side CARLA Closed-Loop Comparisons" data-zh="CARLA 闭环同场景对比演示">
-            Side-by-Side CARLA Closed-Loop Comparisons
-          </h2>
-          <p class="section-desc" data-en="Left: Frozen SafeDriveVLA baseline. Right: Same frozen SafeDriveVLA equipped with EvoDrive under identical routes and seeds." data-zh="左侧：原生冻结 SafeDriveVLA 基线；右侧：相同冻结模型挂载 EvoDrive 技能护栏（同路线、同随机种子）。">
-            <strong>Left:</strong> Frozen SafeDriveVLA baseline. <strong>Right:</strong> Same frozen SafeDriveVLA equipped with EvoDrive under identical routes and seeds.
+          <p class="table-footnote" data-en="*Evaluated across 198 valid audited Bench2Drive routes (146/198 clean successes, 99.77% RC; 22 CARLA infrastructure/timeout errors excluded), transferring our SimLingo-trained Skill Policy zero-shot onto frozen SafeDriveVLA with zero dynamic-actor ground truth." data-zh="*在 198 条有效审计的 Bench2Drive 路线上测得（146/198 零违章完成，路线完成率 99.77%，22 条 CARLA 基础设施超时错误已剔除），将 SimLingo 轨迹训练的技能策略零样本迁移至冻结的 SafeDriveVLA，全程零仿真器动态障碍物真值访问。">
+            <sup>*</sup>Evaluated across 198 valid audited Bench2Drive routes (146/198 clean successes, 99.77% RC; 22 CARLA infrastructure/timeout errors excluded), transferring our SimLingo-trained Skill Policy zero-shot onto frozen SafeDriveVLA with zero dynamic-actor ground truth.
           </p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Demo scenarios">
-          <button class="tab-btn active" data-demo="merge" type="button" data-en="Merging (+40 DS Win)" data-zh="汇入避撞（+40 分胜出）">Merging (+40 DS Win)</button>
-          <button class="tab-btn" data-demo="overtake" type="button" data-en="Rainy Overtake" data-zh="雨雾超车">Rainy Overtake</button>
-          <button class="tab-btn" data-demo="embrake" type="button" data-en="Emergency Brake" data-zh="紧急制动">Emergency Brake</button>
-          <button class="tab-btn" data-demo="tsign" type="button" data-en="Traffic Sign" data-zh="交通标识交互">Traffic Sign</button>
+        <!-- 5-Ability Breakdown & Online Runtime Audit -->
+        <div class="two-col-stats">
+          <div class="stat-panel">
+            <h3 data-en="Bench2Drive Five-Ability Breakdown" data-zh="Bench2Drive 五大核心驾驶能力表现">Bench2Drive Five-Ability Breakdown</h3>
+            <div class="ability-list">
+              <div class="ability-item">
+                <div class="ability-meta"><span>Emergency Brake</span><strong>84.48% <small>(49/58)</small></strong></div>
+                <div class="ability-bar"><div style="width:84.48%"></div></div>
+              </div>
+              <div class="ability-item">
+                <div class="ability-meta"><span>Overtaking</span><strong>80.95% <small>(34/42)</small></strong></div>
+                <div class="ability-bar"><div style="width:80.95%"></div></div>
+              </div>
+              <div class="ability-item">
+                <div class="ability-meta"><span>Traffic Sign</span><strong>77.47% <small>(141/182)</small></strong></div>
+                <div class="ability-bar"><div style="width:77.47%"></div></div>
+              </div>
+              <div class="ability-item">
+                <div class="ability-meta"><span>Merging</span><strong>63.64% <small>(42/66)</small></strong></div>
+                <div class="ability-bar"><div style="width:63.64%"></div></div>
+              </div>
+              <div class="ability-item">
+                <div class="ability-meta"><span>Give Way</span><strong>50.00% <small>(5/10)</small></strong></div>
+                <div class="ability-bar"><div style="width:50.00%"></div></div>
+              </div>
+            </div>
+            <div class="ability-footer" data-en="Five-Ability Mean: 71.31%" data-zh="五项能力均值：71.31%">Five-Ability Mean: <strong>71.31%</strong></div>
+          </div>
+
+          <div class="stat-panel">
+            <h3 data-en="Online Verifier Accuracy & Runtime Overhead" data-zh="在线感知验证准确率与运行效率审计">Online Verifier Accuracy &amp; Runtime Overhead</h3>
+            <ul class="audit-list">
+              <li>
+                <span data-en="Collision-route detection recall" data-zh="碰撞路线风险检出召回率">Collision-route detection recall</span>
+                <strong class="ok">100.0% (33 / 33 routes)</strong>
+              </li>
+              <li>
+                <span data-en="Safety-infraction route recall" data-zh="全部安全违章路线召回率">Safety-infraction route recall</span>
+                <strong class="ok">96.2% (50 / 52 routes)</strong>
+              </li>
+              <li>
+                <span data-en="Skill Policy query rate" data-zh="技能策略触发调用频率">Skill Policy query rate</span>
+                <strong>0.59% (759 / 127,927 ticks)</strong>
+              </li>
+              <li>
+                <span data-en="Amortized route wall-time overhead" data-zh="均摊全路线墙钟耗时开销">Amortized route wall-time overhead</span>
+                <strong class="ok">+8.9% (2.95 vs. 2.71 s/tick)</strong>
+              </li>
+              <li>
+                <span data-en="Dynamic-actor simulator ground truth used" data-zh="动态障碍物仿真真值调用">Dynamic-actor simulator ground truth used</span>
+                <strong class="ok">0 / 198 routes (0.00%)</strong>
+              </li>
+              <li>
+                <span data-en="Verified recovery exits back to NORMAL" data-zh="安全退出恢复至常规驾驶比例">Verified recovery exits back to NORMAL</span>
+                <strong class="ok">96.5% (718 / 744 episodes)</strong>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Failure -> Self-Evolution Success Video Demos Section -->
+    <section id="demos" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-en="04 · Failure → Success Demos" data-zh="04 · 失败→进化成功对比演示">04 · Failure &rarr; Success Demos</span>
+          <h2 data-en="Before vs. After: Turning Real VLA Collisions into Collision-Free Successes" data-zh="进化前后同场景对比：将真实 VLA 碰撞失败转化为 100 分零碰撞成功">
+            Before vs. After: Turning Real VLA Collisions into Collision-Free Successes
+          </h2>
+          <p class="section-desc" data-en="Every demo below compares an identical route and random seed where the unguided or pre-evolution VLA fails with a collision (DS = 60.0), while EvoDrive resolves the hazard cleanly for a perfect 100.0 Driving Score (+40.0) across both SafeDriveVLA and SimLingo." data-zh="以下全部 4 组闭环演示均在完全相同的路线与随机种子下录制：左侧为未进化/基线 VLA 发生真实碰撞失败（得分 60.0），右侧为 EvoDrive 技能护栏成功化解风险并达成 100.0 满分零碰撞（+40.0），全面覆盖 SafeDriveVLA 与 SimLingo 两大驾驶底座。">
+            Every demo below compares an identical route and random seed where the unguided or pre-evolution VLA fails with a collision (<strong>DS = 60.0</strong>), while EvoDrive resolves the hazard cleanly for a perfect <strong>100.0 Driving Score (+40.0)</strong> across both <strong>SafeDriveVLA</strong> and <strong>SimLingo</strong>.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Failure to success demos">
+          <button class="tab-btn active" data-demo="hazard" type="button" data-en="1. Rainy Hazard (60 → 100)" data-zh="1. 暴雨急刹避障（60 → 100）">1. Rainy Hazard (60 &rarr; 100)</button>
+          <button class="tab-btn" data-demo="merge" type="button" data-en="2. Night Merging (60 → 100)" data-zh="2. 夜间汇入避撞（60 → 100）">2. Night Merging (60 &rarr; 100)</button>
+          <button class="tab-btn" data-demo="junction" type="button" data-en="3. Unsignalized Junction (60 → 100)" data-zh="3. 无信号灯路口礼让（60 → 100）">3. Unsignalized Junction (60 &rarr; 100)</button>
+          <button class="tab-btn" data-demo="simlingo" type="button" data-en="4. SimLingo Overtake (60 → 100)" data-zh="4. SimLingo 静止障碍绕行（60 → 100）">4. SimLingo Overtake (60 &rarr; 100)</button>
         </div>
 
         <div class="demo-stage">
-          <div class="demo-panel active" id="demo-merge">
+          <div class="demo-panel active" id="demo-hazard">
+            <video controls muted playsinline preload="metadata" src="assets/videos/demo_hazard_rain.mp4"></video>
+            <div class="demo-caption">
+              <div class="demo-pills">
+                <span class="pill pill-win">Before: 60.0 DS (Rear-End Collision) &rarr; After EvoDrive: 100.0 DS (+40.0, 0 Collisions)</span>
+                <span class="pill">SafeDriveVLA · Bench2Drive b2d_002 · Town12 Heavy Rain</span>
+              </div>
+              <p data-en="In heavy rain behind a slowing white coupe, the frozen VLA fails to brake from cruising speed (accelerating 7.9 → 10.5 m/s) and rear-ends the lead vehicle (DS = 60.0). With EvoDrive, the verifier flags the imminent collision, the Skill Policy generates a firm stop skill, and verified braking/avoidance halts safely at 0.0 m/s before smoothly returning to nominal driving (DS = 100.0)." data-zh="暴雨天气下前方白色轿跑减速，左侧冻结 VLA 未能制动（车速由 7.9 升至 10.5 m/s）并发生追尾碰撞（得分 60.0）。右侧 EvoDrive 验证器及时预警，技能策略输出急停引导并由物理验证控制平稳刹停至 0.0 m/s、保持安全距离后平滑交还常规驾驶，取得 100.0 满分零碰撞。">
+                In heavy rain behind a slowing white coupe, the frozen VLA fails to brake from cruising speed (accelerating 7.9 &rarr; 10.5 m/s) and rear-ends the lead vehicle (DS = 60.0). With EvoDrive, the verifier flags the imminent collision, the Skill Policy generates a firm stop skill, and verified braking/avoidance halts safely at 0.0 m/s before smoothly returning to nominal driving (DS = 100.0).
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="demo-merge">
             <video controls muted playsinline preload="metadata" src="assets/videos/demo_merge.mp4"></video>
             <div class="demo-caption">
               <div class="demo-pills">
-                <span class="pill pill-win">Baseline: 60.0 DS (Collision) &rarr; EvoDrive: 100.0 DS (Collision-Free)</span>
-                <span class="pill">Bench2Drive · Merging</span>
+                <span class="pill pill-win">Before: 60.0 DS (1 Collision) &rarr; After EvoDrive: 100.0 DS (+40.0, 0 Collisions)</span>
+                <span class="pill">SafeDriveVLA · Bench2Drive Route 197 · Night Merging</span>
+                <span class="pill">Only 2 Skill Policy Calls</span>
               </div>
-              <p data-en="In a dark urban merging scenario, the unguided VLA collides with crossing traffic. EvoDrive detects the risk in time, guides a safe yield, and restores normal driving for a perfect 100.0 score." data-zh="夜间城市汇入路口中，未挂载护栏的基线与横向来车发生碰撞；EvoDrive 及时识别风险并引导安全避让，最终实现 100.0 满分零碰撞。">
-                In a dark urban merging scenario, the unguided VLA collides with crossing traffic. EvoDrive detects the risk in time, guides a safe yield, and restores normal driving for a perfect 100.0 score.
+              <p data-en="In a dark urban merging intersection, the baseline frozen SafeDriveVLA collides with crossing traffic (DS = 60.0). EvoDrive detects the risky nominal plan, invokes the Skill Policy only twice across the entire route, yields cleanly with zero collisions, and achieves a perfect 100.0 Driving Score." data-zh="夜间城市汇入路口中，左侧原生冻结 SafeDriveVLA 与横向来车发生碰撞（得分 60.0）。右侧 EvoDrive 仅在整个路线中调用 2 次技能策略便安全避让，实现零碰撞 100.0 满分。">
+                In a dark urban merging intersection, the baseline frozen SafeDriveVLA collides with crossing traffic (DS = 60.0). EvoDrive detects the risky nominal plan, invokes the Skill Policy only twice across the entire route, yields cleanly with zero collisions, and achieves a perfect 100.0 Driving Score.
               </p>
             </div>
           </div>
 
-          <div class="demo-panel" id="demo-overtake">
-            <video controls muted playsinline preload="metadata" src="assets/videos/demo_overtake.mp4"></video>
+          <div class="demo-panel" id="demo-junction">
+            <video controls muted playsinline preload="metadata" src="assets/videos/demo_junction.mp4"></video>
             <div class="demo-caption">
               <div class="demo-pills">
-                <span class="pill pill-win">EvoDrive: 100.0 DS (Collision-Free)</span>
-                <span class="pill">Bench2Drive · Overtaking in Rain</span>
+                <span class="pill pill-win">Before: 60.0 DS (Junction Collision) &rarr; After EvoDrive: 100.0 DS (+40.0, 0 Collisions)</span>
+                <span class="pill">SafeDriveVLA · Bench2Drive b2d_013 · Unsignalized Junction</span>
               </div>
-              <p data-en="In heavy rain around a roadside construction zone, EvoDrive activates structured guidance during dense lane-change interactions and hands control back smoothly." data-zh="低能见度雨雾施工绕行场景下，EvoDrive 在密集变道交互瞬间按需引导，并在脱险后平稳交还给常规驾驶。">
-                In heavy rain around a roadside construction zone, EvoDrive activates structured guidance during dense lane-change interactions and hands control back smoothly.
+              <p data-en="At a busy unsignalized intersection, the pre-evolution VLA pushes into conflicting cross-traffic and collides (DS = 60.0). EvoDrive flags the conflict early, guides a safe deceleration and clearance maneuver under physical verification, and completes the junction cleanly at 100.0 DS." data-zh="在繁忙的无信号灯交叉路口中，左侧未进化 VLA 强行切入冲突车流导致碰撞（得分 60.0）。右侧 EvoDrive 提前识别冲突并结合物理验证完成安全减速礼让，最终以 100.0 满分零碰撞通过。">
+                At a busy unsignalized intersection, the pre-evolution VLA pushes into conflicting cross-traffic and collides (DS = 60.0). EvoDrive flags the conflict early, guides a safe deceleration and clearance maneuver under physical verification, and completes the junction cleanly at 100.0 DS.
               </p>
             </div>
           </div>
 
-          <div class="demo-panel" id="demo-embrake">
-            <video controls muted playsinline preload="metadata" src="assets/videos/demo_embrake.mp4"></video>
+          <div class="demo-panel" id="demo-simlingo">
+            <video controls muted playsinline preload="metadata" src="assets/videos/demo_simlingo_parked.mp4"></video>
             <div class="demo-caption">
               <div class="demo-pills">
-                <span class="pill pill-win">EvoDrive: 100.0 DS (Collision-Free)</span>
-                <span class="pill">Bench2Drive · Emergency Brake</span>
+                <span class="pill pill-win">Before: 60.0 DS (Obstacle Collision) &rarr; After EvoDrive: 100.0 DS (+40.0, 0 Collisions)</span>
+                <span class="pill">SimLingo · Town13 · Parked Obstacle Overtake</span>
               </div>
-              <p data-en="Leaves normal cruising untouched and intervenes briefly only when sudden braking risk emerges, completing the route cleanly at 100.0 DS." data-zh="常规巡航阶段零干扰，仅在突发制动风险出现时短时介入，顺利达成 100.0 满分通行。">
-                Leaves normal cruising untouched and intervenes briefly only when sudden braking risk emerges, completing the route cleanly at 100.0 DS.
+              <p data-en="Demonstrating VLA-agnostic transfer on frozen SimLingo: the native baseline fails to clear a lane-blocking parked obstacle and collides (DS = 60.0), while EvoDrive's structured language guidance steers SimLingo cleanly around the obstacle and back into lane for 100.0 DS." data-zh="在冻结的 SimLingo 底座上验证跨模型泛化能力：左侧原生基线在静止占道障碍物前发生碰撞（得分 60.0），右侧 EvoDrive 通过结构化语言技能引导 SimLingo 完成平滑变道绕行并回归车道，取得 100.0 满分零碰撞。">
+                Demonstrating VLA-agnostic transfer on frozen SimLingo: the native baseline fails to clear a lane-blocking parked obstacle and collides (DS = 60.0), while EvoDrive's structured language guidance steers SimLingo cleanly around the obstacle and back into lane for 100.0 DS.
               </p>
             </div>
           </div>
+        </div>
 
-          <div class="demo-panel" id="demo-tsign">
-            <video controls muted playsinline preload="metadata" src="assets/videos/demo_tsign.mp4"></video>
-            <div class="demo-caption">
-              <div class="demo-pills">
-                <span class="pill pill-win">EvoDrive: 100.0 DS (Collision-Free)</span>
-                <span class="pill">Bench2Drive · Traffic Sign</span>
-              </div>
-              <p data-en="Selectively triggers brief guidance during traffic-sign interactions with clean recovery back to nominal driving, achieving 100.0 DS." data-zh="在交通标识交互关键节点精准触发短时引导并平稳恢复常规驾驶，实现 100.0 满分。">
-                Selectively triggers brief guidance during traffic-sign interactions with clean recovery back to nominal driving, achieving 100.0 DS.
+        <!-- Frame-by-frame Qualitative Figure 4 -->
+        <figure class="paper-figure" style="margin-top: 28px; margin-bottom: 0;">
+          <img src="assets/images/figure4_qualitative.png" alt="Frame-by-frame qualitative comparison on Bench2Drive b2d_002" class="zoomable" />
+          <figcaption data-en="Figure 4. Frame-by-frame closed-loop breakdown on Bench2Drive b2d_002 (HazardAtSideLane, Town12 heavy rain): Top shows frozen VLA failure (DS = 60.0, rear-end collision); Bottom shows EvoDrive detecting the hazard, generating a zero-shot brake skill, halting safely at 0.0 m/s, and exiting cleanly back to NORMAL driving (DS = 100.0, 0 collisions)." data-zh="图 4. Bench2Drive b2d_002（Town12 暴雨避障）逐帧对比拆解：上方为冻结 VLA 碰撞失败（DS = 60.0）；下方为 EvoDrive 零样本技能引导与物理验证制动，平稳刹停至 0.0 m/s 并安全回归常规驾驶（DS = 100.0，零碰撞）。">
+            <strong>Figure 4.</strong> Frame-by-frame closed-loop breakdown on Bench2Drive <code>b2d_002</code> (<code>HazardAtSideLane</code>, Town12 heavy rain): Top shows frozen VLA failure (DS = 60.0, rear-end collision); Bottom shows EvoDrive detecting the hazard, generating a zero-shot brake skill, halting safely at 0.0 m/s, and exiting cleanly back to <code>NORMAL</code> driving (DS = 100.0, 0 collisions).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Qualitative SFT Training & Reasoning Walkthrough -->
+    <section id="examples" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" data-en="05 · Skill Learning Cases" data-zh="05 · 技能学习与推理案例">05 · Skill Learning Cases</span>
+          <h2 data-en="How EvoDrive Learns Structured Skills & Calibrated Abstention" data-zh="EvoDrive 如何学习结构化技能与防误干预弃权机制">
+            How EvoDrive Learns Structured Skills &amp; Calibrated Abstention
+          </h2>
+          <p class="section-desc" data-en="Real multi-turn trajectories from our Stage 1 training corpus (D_0), showing how causal onboard inputs are separated from offline Teacher supervision across emergency braking, lateral overtaking, and false-alarm abstention." data-zh="展示阶段一训练集 D_0 中的真实多轮闭环轨迹案例，涵盖紧急制动纠偏、多轮连续绕行超车，以及对行人误报的精准 ABSTAIN 弃权校准。">
+            Real multi-turn trajectories from our Stage 1 training corpus (<em>D<sub>0</sub></em>), showing how causal onboard inputs are separated from offline Teacher supervision across emergency braking, lateral overtaking, and false-alarm abstention.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Skill cases">
+          <button class="tab-btn active" data-case="case1" type="button" data-en="Case 1: Emergency Yield (GENERATE)" data-zh="案例 1：路口急刹避让 (GENERATE)">Case 1: Emergency Yield (GENERATE)</button>
+          <button class="tab-btn" data-case="case2" type="button" data-en="Case 2: Multi-Turn Overtake" data-zh="案例 2：多轮连续绕行超车">Case 2: Multi-Turn Overtake</button>
+          <button class="tab-btn" data-case="case3" type="button" data-en="Case 3: False-Alarm Calibration (ABSTAIN)" data-zh="案例 3：误报校准弃权 (ABSTAIN)">Case 3: False-Alarm Calibration (ABSTAIN)</button>
+        </div>
+
+        <div class="case-stage">
+          <div class="case-panel active" id="case-case1">
+            <img src="assets/images/sft_demo_strip_1.png" alt="SFT Example 1: Paired Failure-Expert Emergency Braking" class="zoomable strip-img" />
+            <div class="case-details">
+              <div class="case-meta"><strong>Town05 · SignalizedJunctionRightTurn</strong> · 237 steps (11.85s) · Verifier flags: <code>[COLLISION, TTC]</code></div>
+              <p data-en="Nominal VLA accelerates on green despite a crossing vehicle at 19.8m (15.6 m/s) and collides. The offline Teacher compares against the aligned PDM-Lite expert correction (braking to 1.59 m/s) and produces a grounded 4-field yield skill." data-zh="绿灯路口处标称 VLA 持续加速并与 19.8m 处的横向来车碰撞；离线教师结合专家纠偏轨迹，提炼出严格基于视觉的急刹礼让技能。">
+                Nominal VLA accelerates on green despite a crossing vehicle at 19.8m (15.6 m/s) and collides. The offline Teacher compares against the aligned PDM-Lite expert correction (braking to 1.59 m/s) and produces a grounded 4-field yield skill.
               </p>
+              <pre class="code-block compact"><code>{<span class="k">"status"</span>: <span class="s">"GENERATE"</span>, <span class="k">"skill"</span>: {
+  <span class="k">"when"</span>: <span class="s">"Approaching an intersection with a green light while a vehicle is crossing from the left, creating a collision risk."</span>,
+  <span class="k">"what"</span>: <span class="s">"Brake immediately to reduce speed and yield to the crossing vehicle. Once clear, accelerate to proceed."</span>,
+  <span class="k">"until"</span>: <span class="s">"The ego vehicle has cleared the intersection and the path ahead is free of crossing traffic."</span>,
+  <span class="k">"safety"</span>: [<span class="s">"Maintain safe distance from the crossing vehicle."</span>, <span class="s">"Preserve the original route through the intersection."</span>]
+}}</code></pre>
+            </div>
+          </div>
+
+          <div class="case-panel" id="case-case2">
+            <img src="assets/images/sft_demo_strip_2.png" alt="SFT Example 2: Multi-Turn Lateral Overtake" class="zoomable strip-img" />
+            <div class="case-details">
+              <div class="case-meta"><strong>Town01 · ParkedObstacle</strong> · 339 steps (16.95s) · 2 sequential turns (16 frames, zero history truncation)</div>
+              <p data-en="Turn 1 teaches smooth curve following behind a lead vehicle; Turn 2 triggers when a stopped vehicle appears 9.0m ahead at 9.0 m/s, generating a left lane-change overtake and return skill." data-zh="第 1 轮学习弯道跟车保持车道；第 2 轮在 9.0 m/s 车速下突发前方静止障碍车，触发向左变道超车并安全回归原车道的连续技能。">
+                Turn 1 teaches smooth curve following behind a lead vehicle; Turn 2 triggers when a stopped vehicle appears 9.0m ahead at 9.0 m/s, generating a left lane-change overtake and return skill.
+              </p>
+              <pre class="code-block compact"><code>{<span class="k">"status"</span>: <span class="s">"GENERATE"</span>, <span class="k">"skill"</span>: {
+  <span class="k">"when"</span>: <span class="s">"Traveling at speed and a vehicle is stopped or moving slowly in the lane ahead, creating a collision risk."</span>,
+  <span class="k">"what"</span>: <span class="s">"Steer left to change lanes and overtake the obstructing vehicle, then steer right to return once passed."</span>,
+  <span class="k">"until"</span>: <span class="s">"The ego vehicle has safely passed the obstructing vehicle and returned to the center of the original lane."</span>,
+  <span class="k">"safety"</span>: [<span class="s">"Maintain safe lateral clearance."</span>, <span class="s">"Ensure the left lane is clear of oncoming traffic."</span>]
+}}</code></pre>
+            </div>
+          </div>
+
+          <div class="case-panel" id="case-case3">
+            <img src="assets/images/sft_demo_strip_3.png" alt="SFT Example 3: Calibrated Abstention" class="zoomable strip-img" />
+            <div class="case-details">
+              <div class="case-meta"><strong>Town11 · DynamicObjectCrossing</strong> · 425 steps (21.25s) · <code>GENERATE &rarr; ABSTAIN &rarr; GENERATE</code></div>
+              <p data-en="When the nominal VLA raises a false pedestrian alarm for a person standing on the sidewalk, visual Teacher review confirms no lane obstruction and supervises an explicit ABSTAIN label—preventing unnecessary phantom braking." data-zh="当标称 VLA 将人行道旁的行人误报为横穿风险时，视觉教师审查确认车道无遮挡并监督输出 ABSTAIN，有效防止过度干预与幽灵刹车。">
+                When the nominal VLA raises a false pedestrian alarm for a person standing on the sidewalk, visual Teacher review confirms no lane obstruction and supervises an explicit <code>ABSTAIN</code> label—preventing unnecessary phantom braking.
+              </p>
+              <pre class="code-block compact"><code>{<span class="k">"status"</span>: <span class="s">"ABSTAIN"</span>, <span class="k">"skill"</span>: <span class="b">null</span>,
+  <span class="k">"abstain_reason"</span>: <span class="s">"The pedestrian is located on the sidewalk/shoulder and is not intersecting the ego vehicle's path. The ego vehicle is already traveling at a safe, low speed (2.8 m/s) with no immediate obstruction."</span>
+}</code></pre>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BibTeX & Contact -->
-    <section id="bibtex" class="section">
+    <!-- Engineering Stack & BibTeX -->
+    <section id="bibtex" class="section section-alt">
       <div class="container">
-        <div class="cite-card" style="max-width: 760px; margin: 0 auto;">
-          <div class="cite-head">
-            <span class="section-tag">BibTeX</span>
-            <button id="copy-bibtex" class="copy-btn" type="button" data-en="Copy BibTeX" data-zh="复制引用">Copy BibTeX</button>
+        <div class="two-col-footer">
+          <div class="stack-card">
+            <span class="section-tag" data-en="Engineering Stack" data-zh="工程技术栈">Engineering Stack</span>
+            <h3 data-en="End-to-End Closed-Loop System Implementation" data-zh="端到端闭环系统工程实现">End-to-End Closed-Loop System Implementation</h3>
+            <div class="chip-grid">
+              <span class="chip">PyTorch / QLoRA</span>
+              <span class="chip">Qwen3.5-4B Skill Policy</span>
+              <span class="chip">Qwen3.6-27B Offline Teacher</span>
+              <span class="chip">SimLingo &amp; SafeDriveVLA</span>
+              <span class="chip">CARLA Closed-Loop</span>
+              <span class="chip">Bench2Drive / Fail2Drive</span>
+              <span class="chip">CenterNet 3D + UKF Verifier</span>
+              <span class="chip">JSON Schema Guard</span>
+            </div>
           </div>
-          <pre class="code-block compact" id="bibtex-code"><code>@article{li2026evodrive,
+
+          <div class="cite-card">
+            <div class="cite-head">
+              <span class="section-tag">BibTeX</span>
+              <button id="copy-bibtex" class="copy-btn" type="button" data-en="Copy BibTeX" data-zh="复制引用">Copy BibTeX</button>
+            </div>
+            <pre class="code-block compact" id="bibtex-code"><code>@article{li2026evodrive,
   title   = {EvoDrive: Self-Evolving Skill Harness for Autonomous Driving VLAs},
   author  = {Li, Jingzheng},
   year    = {2026},
   url     = {https://jingzhengli.github.io/EvoDrive/}
 }</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -453,7 +706,7 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <!-- Lightbox Modal for Zooming Figures -->
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
     <img id="lightbox-img" src="" alt="Enlarged figure" />
