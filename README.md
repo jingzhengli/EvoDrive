@@ -1,50 +1,53 @@
-# EvoDrive: Self-Evolving Skill Harness for Autonomous Driving VLAs
+# EvoHarness Series (`EvoAgent` · `EvoRobot` · `EvoDrive`)
+### Sparse Risk-Triggered Skill Policies with Counterfactual Self-Evolution for Frozen Agents & VLAs
 
 <p align="center">
-  <a href="https://jingzhengli.github.io/EvoDrive/"><strong>🌐 Project Page & Failure → Success Closed-Loop Demos</strong></a>
+  <a href="https://jingzhengli.github.io/EvoDrive/"><strong>🌐 Unified Project Page & Multi-Domain Interactive Demos (EN / 中文)</strong></a>
 </p>
 
 <p align="center">
-  <img src="assets/images/figure1.png" alt="EvoDrive Paradigm Overview" width="100%" />
+  <img src="assets/images/unified_architecture.png" alt="Unified Three-Stage Self-Evolving Framework" width="100%" />
 </p>
 
-## Overview
+## Unified Research Thesis
 
-**EvoDrive** is a self-evolving, VLA-agnostic skill harness that improves closed-loop autonomous driving safety **without retraining a single weight of the underlying driving VLA**.
+Strong LLM agents and Vision-Language-Action (VLA) models already execute **78%–99% of routine steps** properly; task failures and safety accidents arise primarily from a **small fraction of rare, critical error states** (repetitive loops, OOD hover stalls, or long-tail traffic hazards).
 
-Instead of costly model-specific fine-tuning or static hand-crafted rules, EvoDrive wraps frozen driving VLAs (e.g., **SimLingo**, **SafeDriveVLA**) through three connected stages:
-1. **Offline Skill Learning**: An offline multimodal Teacher (`Qwen3.6-27B`) inspects failure–expert pairs to synthesize verified 4-field open-vocabulary JSON driving skills (`when`, `what`, `until`, `safety`) or calibrated `ABSTAIN` labels, training a causal online Skill Policy (`Qwen3.5-4B` with language-only LoRA).
-2. **Online Harness-Guided Driving**: A zero-ground-truth perception-based trajectory verifier monitors nominal VLA plans and triggers structured skill guidance only when risk is detected, transferring across distinct VLAs via lightweight adapters (with physically verified motion primitives as fallback when text hits braking/reverse limits).
-3. **Continual Self-Evolution**: Matched counterfactual replay, strict outcome verification, and automated Teacher review incrementally improve the Skill Policy from closed-loop experience while keeping all driving VLAs frozen.
+Instead of costly model-specific weight retraining or unconditional episode-wide static prompts that disturb routine execution, **EvoHarness** introduces a unified three-stage runtime paradigm validated across **General Digital Agents (`EvoAgent`)**, **Embodied Robotic Manipulation (`EvoRobot`)**, and **Autonomous Driving (`EvoDrive`)**:
 
-<p align="center">
-  <img src="assets/images/figure2.png" alt="EvoDrive Three-Stage Framework" width="100%" />
-</p>
+1. **Stage 1 — Paired Failure–Correction Skill SFT with Calibrated `ABSTAIN`**: Offline Teacher (`Qwen3.6-27B`) annotates causal failure–correction pairs into structured natural-language JSON skills (`GENERATE`) alongside explicit routine/benign-warning abstentions (`ABSTAIN`), keeping base weights $\theta$ **100% frozen**.
+2. **Stage 2 — Zero-Privilege Runtime Risk Monitoring & Sparse Guidance**: Domain-grounded monitors screen execution with **zero LLM calls on normal steps** (`2.8–20 μs/step` in text & proprioception; onboard 5Hz 3D trajectory verification in driving) and invoke the lightweight LoRA Skill Policy $G_\phi$ only when risk appears.
+3. **Stage 3 — Matched-State Counterfactual Self-Evolution**: Branches **Unguided** vs. **Skill-Guided** rollouts from identical triggered risk states $s_t$ to isolate causal step/episode rescue $\Delta R = R_{\mathrm{guided}} - R_{\mathrm{base}}$, evolving $G_\phi$ continually without forgetting.
 
-## Highlights on Bench2Drive
+---
 
-Transferring our SimLingo-trained Skill Policy zero-shot onto **frozen SafeDriveVLA** improves all four official Bench2Drive metrics while keeping normal driving untouched:
+## Executive Results Across All 3 Domains & 9 Benchmarks
 
-| Method | Paradigm | DS &uarr; | SR (%) &uarr; | Efficiency &uarr; | Comfortness &uarr; |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| SimLingo | VLA | 85.07 | 67.27 | 259.23 | 33.67 |
-| SafeDriveVLA | VLA | 88.16 | 68.64 | 264.51 | 30.14 |
-| SparseDriveV2 | E2E | 89.15 | 70.00 | 199.84 | 18.32 |
-| **SafeDriveVLA + EvoDrive (Ours)** | **Frozen VLA + Skill Harness** | **90.45 (+2.29)** | **73.74 (+5.10)** | **265.62 (+1.11)** | **32.17 (+2.03)** |
+| Domain | Benchmark & Split | Frozen Base Model | Primary Metric | Frozen Base | + EvoHarness (Ours) | Highlight |
+| :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| **Autonomous Driving (`EvoDrive`)** | Bench2Drive (220 Routes) | `SimLingo`<br>`SafeDriveVLA` | DS / SR (%) | 85.07 / 67.27%<br>88.16 / 68.64% | **93.90 / 83.77%**<br>**93.19 / 82.53%** | **+16.50 pp / +13.89 pp SR** (Surpasses LinkVLA; 0.59% query rate, 100% collision recall) |
+| **Autonomous Driving (`EvoDrive`)** | Fail2Drive (Zero-Leakage OOD) | `SafeDriveVLA`<br>`SimLingo` | OOD DS / Avg. SR | 73.7 / 68.5%<br>71.7 / 67.2% | **84.5 / 85.4%**<br>**77.2 / 73.7%** | **+16.9 pp / +6.5 pp SR** (+10.8 OOD DS; zero Fail2Drive exposure) |
+| **Embodied Robotics (`EvoRobot`)** | LIBERO-Pro (8-Suite OOD, 3-Seed) | `π0.5` (3.35B)<br>`OpenVLA-7B-OFT` (0-Shot) | Macro SR (%) | 41.05% (±3.55)<br>9.20% | **46.47% (±1.01)**<br>**14.20%** | **+5.42 pp / +54.3% rel.** (3.5× lower var.; **9–20× faster** than cloud coding harnesses) |
+| **Embodied Robotics (`EvoRobot`)** | LIBERO-Plus (7-Dim OOD) & Std. ID | `π0.5` (3.35B) | All-7 / Init / ID SR | 50.89% / 25.00% / 85.0% | **58.93% / 68.75% / 85.0%** | **+8.04 pp / +43.75 pp** (100% ID preservation; -8.5% steps) |
+| **General Agents (`EvoAgent`)** | ALFWorld (Seen 140 / Unseen 134) | `Seed-AlfWorld-3B` | Success Rate (%) | 91.43% / 91.79% | **95.71% / 95.52%** | **-50.0% / -45.5% error reduction** (100% fail recall at 2.8 μs/step) |
+| **General Agents (`EvoAgent`)** | Official WebShop (Full N=500) | `GiGPO-7B-RL` | Score / Exact SR | 78.81 / 68.00% | **82.79 / 72.20%** | **+3.98 Score / +4.20 pp SR** (Zero category regressions) |
+| **General Agents (`EvoAgent`)** | HotpotQA (ID) & 2Wiki (OOD) | `ZeroSearch-7B-RL` | EM / F1 | 38.67 / 49.31<br>38.33 / 45.32 | **44.67 / 56.57**<br>**42.67 / 49.57** | **+6.00 pp ID / +4.34 pp OOD** (Up to **+11.0 pp EM** with 7B $G_{\phi_1}$) |
 
-- **100.0% Collision-Route Recall**: Flags 33 / 33 collision routes and 96.2% (50 / 52) of safety-infraction routes with **0% dynamic-actor simulator ground truth**.
-- **0.59% Skill Policy Query Rate**: Only 759 VLM queries across 127,927 ticks (**+8.9%** amortized wall-time overhead).
-- **Real Failure &rarr; Success Recovery**: Turns colliding routes (`DS = 60.0`, 1 collision) into collision-free `DS = 100.0 (+40.0)` successes across both SafeDriveVLA and SimLingo.
+---
 
-<p align="center">
-  <img src="assets/images/figure4_qualitative.png" alt="Qualitative Failure to Success Comparison" width="100%" />
-</p>
+## Multi-Domain Failure &rarr; Self-Evolution Success Demos
 
-## Interactive Demos & Full Project Page
-
-Watch all 4 side-by-side **Failure (60.0 DS) &rarr; EvoDrive Success (100.0 DS)** closed-loop CARLA comparison videos, interactive charts, and bilingual (EN/中文) walkthroughs:
+Visit the interactive project page to explore **8 side-by-side closed-loop videos** (4 CARLA Autonomous Driving + 4 MuJoCo 7-DoF Robotic Manipulation) and **3 General Agent multi-turn trajectory rescues**:
 
 👉 **https://jingzhengli.github.io/EvoDrive/**
+
+<p align="center">
+  <img src="assets/images/drive_qualitative.png" alt="Autonomous Driving Failure to Success Rollouts" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/images/robot_qualitative.png" alt="Embodied Manipulation Failure to Success Filmstrip" width="100%" />
+</p>
 
 ## Contact
 

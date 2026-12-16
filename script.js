@@ -15,34 +15,81 @@ langBtn.addEventListener('click', () => {
   applyLanguage(currentLang === 'en' ? 'zh' : 'en');
 });
 
-// Demo Video Tabs
-document.querySelectorAll('[data-demo]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const target = btn.getAttribute('data-demo');
-    document.querySelectorAll('[data-demo]').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
+// Helper to pause all videos outside active panels
+function pauseHiddenVideos() {
+  document.querySelectorAll('video').forEach((v) => {
+    if (!v.offsetParent) v.pause();
+  });
+}
 
-    document.querySelectorAll('.demo-panel').forEach((panel) => {
-      const video = panel.querySelector('video');
-      if (panel.id === `demo-${target}`) {
-        panel.classList.add('active');
-      } else {
-        panel.classList.remove('active');
-        if (video) video.pause();
-      }
-    });
+// 3-Domain Results Deep-Dive Switcher
+function activateResultDomain(target) {
+  document.querySelectorAll('[data-res]').forEach((b) => {
+    b.classList.toggle('active', b.getAttribute('data-res') === target);
+  });
+  document.querySelectorAll('.res-panel').forEach((p) => {
+    p.classList.toggle('active', p.id === `res-${target}`);
+  });
+}
+
+document.querySelectorAll('[data-res]').forEach((btn) => {
+  btn.addEventListener('click', () => activateResultDomain(btn.getAttribute('data-res')));
+});
+
+// Hero Domain Jump Pills
+document.querySelectorAll('[data-jump-res]').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    activateResultDomain(pill.getAttribute('data-jump-res'));
   });
 });
 
-// Skill Case Tabs
-document.querySelectorAll('[data-case]').forEach((btn) => {
+// 3-Domain Demo Group Switcher
+document.querySelectorAll('[data-demodomain]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const target = btn.getAttribute('data-case');
-    document.querySelectorAll('[data-case]').forEach((b) => b.classList.remove('active'));
+    const target = btn.getAttribute('data-demodomain');
+    document.querySelectorAll('[data-demodomain]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
+    document.querySelectorAll('.demodomain-panel').forEach((p) => {
+      p.classList.toggle('active', p.id === `demodomain-${target}`);
+    });
+    pauseHiddenVideos();
+  });
+});
 
-    document.querySelectorAll('.case-panel').forEach((panel) => {
-      panel.classList.toggle('active', panel.id === `case-${target}`);
+// Sub-tabs: Driving Videos
+document.querySelectorAll('[data-drivevid]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-drivevid');
+    document.querySelectorAll('[data-drivevid]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#demodomain-drive .demo-panel').forEach((p) => {
+      p.classList.toggle('active', p.id === `drivevid-${target}`);
+    });
+    pauseHiddenVideos();
+  });
+});
+
+// Sub-tabs: Embodied Robotics Videos
+document.querySelectorAll('[data-robotvid]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-robotvid');
+    document.querySelectorAll('[data-robotvid]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#demodomain-robot .demo-panel').forEach((p) => {
+      p.classList.toggle('active', p.id === `robotvid-${target}`);
+    });
+    pauseHiddenVideos();
+  });
+});
+
+// Sub-tabs: General Agent Trajectory Cases
+document.querySelectorAll('[data-agentcase]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-agentcase');
+    document.querySelectorAll('[data-agentcase]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#demodomain-agent .case-panel').forEach((p) => {
+      p.classList.toggle('active', p.id === `agentcase-${target}`);
     });
   });
 });
