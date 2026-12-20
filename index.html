@@ -84,10 +84,10 @@
             <div class="kpi-sub" data-en="0% base-weight retraining · Zero-shot cross-model transfer" data-zh="底层权重 0% 重训 · 全场景支持跨模型零样本迁移">0% base-weight retraining · Zero-shot cross-model transfer</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">93.90 DS <span class="kpi-delta">+16.9 pp SR</span></div>
+            <div class="kpi-value">96.31 DS <span class="kpi-delta">88.7% SR</span></div>
             <div class="kpi-label" data-en="Autonomous Driving (EvoDrive)" data-zh="自动驾驶闭环提升 (EvoDrive)">Autonomous Driving (EvoDrive)</div>
-            <div class="kpi-sub" data-en="+16.5 pp Bench2Drive SR · +16.9 pp Fail2Drive OOD SR" data-zh="Bench2Drive +16.5 pp · Fail2Drive 长尾 +16.9 pp">
-              +16.5 pp Bench2Drive SR · +16.9 pp Fail2Drive OOD SR
+            <div class="kpi-sub" data-en="+20.1 pp B2D SR · +13.2 pp matched Fail2Drive SR" data-zh="Bench2Drive 最高 88.7% SR · Fail2Drive 同路线 +13.2 pp">
+              +20.1 pp B2D SR · +13.2 pp matched Fail2Drive SR
             </div>
           </div>
           <div class="kpi-card">
@@ -305,21 +305,21 @@
             <tbody>
               <tr class="row-ours">
                 <td><strong>Autonomous Driving</strong></td>
-                <td>Bench2Drive (Multi-Ability)</td>
-                <td><code>SimLingo</code> / <code>SafeDriveVLA</code></td>
+                <td>Bench2Drive (Scored Routes)</td>
+                <td><code>SafeDriveVLA</code> (133/220)<br/><code>SimLingo</code> (191/220)</td>
                 <td>Driving Score / SR (%)</td>
-                <td>85.07 / 67.27%<br/>88.16 / 68.64%</td>
-                <td><strong>93.90 / 83.77%</strong><br/><strong>93.19 / 82.53%</strong></td>
-                <td><span class="delta-inline">+16.50 pp / +13.89 pp SR</span><br/><small>Surpasses LinkVLA; 0.59% query rate</small></td>
+                <td>88.16 / 68.64%<br/>85.07 / 67.27%</td>
+                <td><strong>96.31 / 88.72%</strong><br/><strong>93.90 / 83.77%</strong></td>
+                <td><span class="delta-inline">+20.08 pp / +16.50 pp SR</span><br/><small>83.90% &amp; 78.92% Ability Mean; 0.59% query</small></td>
               </tr>
               <tr>
                 <td><strong>Autonomous Driving</strong></td>
                 <td>Fail2Drive (Zero-Leakage OOD)</td>
-                <td><code>SafeDriveVLA</code> / <code>SimLingo</code></td>
+                <td><code>SafeDriveVLA</code> (174 Matched)<br/><code>SimLingo</code> (191/200)</td>
                 <td>OOD DS / Avg. SR (%)</td>
-                <td>73.7 / 68.5%<br/>71.7 / 67.2%</td>
-                <td><strong>84.5 / 85.4%</strong><br/><strong>77.2 / 73.7%</strong></td>
-                <td><span class="delta-inline">+16.9 pp / +6.5 pp SR</span><br/><small>+10.8 OOD DS; 0 Fail2Drive exposure</small></td>
+                <td>74.9 / 70.7%<br/>71.7 / 67.2%</td>
+                <td><strong>83.5 / 83.9%</strong><br/><strong>75.4 / 71.7%</strong></td>
+                <td><span class="delta-inline">+13.2 pp / +4.5 pp SR</span><br/><small>+23 net rescues (28 wins / 5 losses)</small></td>
               </tr>
               <tr class="row-ours">
                 <td><strong>Embodied Robotics</strong></td>
@@ -391,17 +391,17 @@
             </div>
             <div class="bar-chart">
               <div class="bar-row is-ours">
-                <div class="bar-label">SimLingo + EvoDrive <em>(Ours)</em></div>
+                <div class="bar-label">SafeDriveVLA + EvoDrive <em>(G<sub>&phi;1</sub>, 133/220)</em></div>
                 <div class="bar-tracks">
-                  <div class="track"><div class="fill fill-ds" style="width: 93.90%"><span>93.90 (+8.83)</span></div></div>
-                  <div class="track"><div class="fill fill-sr" style="width: 83.77%"><span>83.77% (+16.50 pp)</span></div></div>
+                  <div class="track"><div class="fill fill-ds" style="width: 96.31%"><span>96.31 (+8.15)</span></div></div>
+                  <div class="track"><div class="fill fill-sr" style="width: 88.72%"><span>88.72% (+20.08 pp)</span></div></div>
                 </div>
               </div>
               <div class="bar-row is-ours">
-                <div class="bar-label">SafeDriveVLA + EvoDrive <em>(Ours)</em></div>
+                <div class="bar-label">SimLingo + EvoDrive <em>(G<sub>&phi;1</sub>, 191/220)</em></div>
                 <div class="bar-tracks">
-                  <div class="track"><div class="fill fill-ds" style="width: 93.19%"><span>93.19 (+5.03)</span></div></div>
-                  <div class="track"><div class="fill fill-sr" style="width: 82.53%"><span>82.53% (+13.89 pp)</span></div></div>
+                  <div class="track"><div class="fill fill-ds" style="width: 93.90%"><span>93.90 (+8.83)</span></div></div>
+                  <div class="track"><div class="fill fill-sr" style="width: 83.77%"><span>83.77% (+16.50 pp)</span></div></div>
                 </div>
               </div>
               <div class="bar-row">
@@ -478,32 +478,32 @@
                     <td>71.5%</td>
                   </tr>
                   <tr>
-                    <td>SimLingo (Frozen Base)</td>
+                    <td>SimLingo (Published)</td>
                     <td>82.6</td>
                     <td>71.7</td>
                     <td>77.2</td>
                     <td>67.2%</td>
                   </tr>
                   <tr class="row-ours">
-                    <td><strong>SimLingo + EvoDrive</strong></td>
-                    <td><strong>87.3</strong></td>
-                    <td><strong>77.2</strong></td>
-                    <td><strong>82.5</strong></td>
-                    <td><strong>73.7%</strong> <span class="delta-inline">+6.5</span></td>
+                    <td><strong>SimLingo + EvoDrive (191/200)</strong></td>
+                    <td><strong>87.1</strong></td>
+                    <td><strong>75.4</strong></td>
+                    <td><strong>81.4</strong></td>
+                    <td><strong>71.7%</strong> <span class="delta-inline">+4.5</span></td>
                   </tr>
                   <tr>
-                    <td>SafeDriveVLA (Frozen Base)</td>
-                    <td>83.6</td>
-                    <td>73.7</td>
-                    <td>78.7</td>
-                    <td>68.5%</td>
+                    <td>SafeDriveVLA (200/200 / 174 Matched)</td>
+                    <td>82.9 / 85.4</td>
+                    <td>73.2 / 74.9</td>
+                    <td>78.0 / 80.2</td>
+                    <td>67.5% / 70.7%</td>
                   </tr>
                   <tr class="row-ours">
-                    <td><strong>SafeDriveVLA + EvoDrive</strong></td>
+                    <td><strong>SafeDriveVLA + EvoDrive (174 Matched)</strong></td>
                     <td><strong>91.4</strong></td>
-                    <td><strong>84.5</strong></td>
-                    <td><strong>88.1</strong></td>
-                    <td><strong>85.4%</strong> <span class="delta-inline">+16.9</span></td>
+                    <td><strong>83.5</strong></td>
+                    <td><strong>87.5</strong></td>
+                    <td><strong>83.9%</strong> <span class="delta-inline">+13.2</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -513,20 +513,20 @@
               <h3 data-en="Multi-Ability &amp; Runtime Verification Audit" data-zh="多维驾驶能力与在线感知验证审计">Multi-Ability &amp; Runtime Verification Audit</h3>
               <ul class="audit-list">
                 <li>
-                  <span data-en="Multi-Ability Mean (SimLingo / SafeDriveVLA)" data-zh="五项交互驾驶能力均值">Multi-Ability Mean (SimLingo / SafeDriveVLA)</span>
-                  <strong class="ok">78.92% (+11.6) / 79.55%</strong>
+                  <span data-en="Multi-Ability Mean (SafeDriveVLA / SimLingo)" data-zh="五项交互驾驶能力均值 (SafeDriveVLA / SimLingo)">Multi-Ability Mean (SafeDriveVLA / SimLingo)</span>
+                  <strong class="ok">83.90% / 78.92% (+11.6)</strong>
                 </li>
                 <li>
-                  <span data-en="Merging &amp; Overtaking SR (with EvoDrive)" data-zh="汇入与超车能力成功率">Merging &amp; Overtaking SR (with EvoDrive)</span>
-                  <strong class="ok">86.96% Merging · 88.89% Overtake</strong>
+                  <span data-en="Merging, Overtake &amp; Brake SR (SafeDriveVLA + G_φ1)" data-zh="汇入 / 超车 / 紧急制动成功率">Merging, Overtake &amp; Brake SR (SafeDriveVLA + G_φ1)</span>
+                  <strong class="ok">91.2% Merge · 93.8% Overtake · 90.5% Brake</strong>
                 </li>
                 <li>
-                  <span data-en="Collision-route risk detection recall" data-zh="碰撞路线风险检出召回率">Collision-route risk detection recall</span>
-                  <strong class="ok">100.0% (33 / 33 routes)</strong>
+                  <span data-en="Progressive Ablation DS (Base → Guid. → Fallback → Evolved)" data-zh="渐进消融 DS (基线 → 语言引导 → 物理兜底 → 自进化)">Progressive Ablation DS (Base &rarr; Guid. &rarr; Fallback &rarr; Evolved)</span>
+                  <strong class="ok">88.16 &rarr; 90.45 &rarr; 93.19 &rarr; 96.31</strong>
                 </li>
                 <li>
-                  <span data-en="Skill Policy invocation rate &amp; overhead" data-zh="技能策略触发率与综合耗时开销">Skill Policy invocation rate &amp; overhead</span>
-                  <strong>0.59% ticks · +8.9% wall-time</strong>
+                  <span data-en="Collision-route recall &amp; Skill query rate" data-zh="碰撞路线检出率与策略调用频率">Collision-route recall &amp; Skill query rate</span>
+                  <strong class="ok">100.0% (33/33) · 0.59% ticks (99.4% call-free)</strong>
                 </li>
                 <li>
                   <span data-en="Simulator dynamic-actor ground truth used" data-zh="动态障碍物仿真真值特权使用率">Simulator dynamic-actor ground truth used</span>

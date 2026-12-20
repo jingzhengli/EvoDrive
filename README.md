@@ -25,8 +25,8 @@ Instead of costly model-specific weight retraining or unconditional episode-wide
 
 | Domain | Benchmark & Split | Frozen Base Model | Primary Metric | Frozen Base | + EvoHarness (Ours) | Highlight |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Autonomous Driving (`EvoDrive`)** | Bench2Drive (220 Routes) | `SimLingo`<br>`SafeDriveVLA` | DS / SR (%) | 85.07 / 67.27%<br>88.16 / 68.64% | **93.90 / 83.77%**<br>**93.19 / 82.53%** | **+16.50 pp / +13.89 pp SR** (Surpasses LinkVLA; 0.59% query rate, 100% collision recall) |
-| **Autonomous Driving (`EvoDrive`)** | Fail2Drive (Zero-Leakage OOD) | `SafeDriveVLA`<br>`SimLingo` | OOD DS / Avg. SR | 73.7 / 68.5%<br>71.7 / 67.2% | **84.5 / 85.4%**<br>**77.2 / 73.7%** | **+16.9 pp / +6.5 pp SR** (+10.8 OOD DS; zero Fail2Drive exposure) |
+| **Autonomous Driving (`EvoDrive`)** | Bench2Drive (Scored Routes) | `SafeDriveVLA` (133/220)<br>`SimLingo` (191/220) | DS / SR (%) | 88.16 / 68.64%<br>85.07 / 67.27% | **96.31 / 88.72%**<br>**93.90 / 83.77%** | **83.90% / 78.92% Multi-Ability Mean** (Surpasses LinkVLA; 0.59% query rate, 100% collision-route recall) |
+| **Autonomous Driving (`EvoDrive`)** | Fail2Drive (Zero-Leakage OOD) | `SafeDriveVLA` (174 Matched)<br>`SimLingo` (191/200) | OOD DS / Avg. SR | 74.9 / 70.7%<br>71.7 / 67.2% | **83.5 / 83.9%**<br>**75.4 / 71.7%** | **+13.2 pp matched SR** (+28 wins / 5 losses; zero Fail2Drive exposure) |
 | **Embodied Robotics (`EvoRobot`)** | LIBERO-Pro (8-Suite OOD, 3-Seed) | `π0.5` (3.35B)<br>`OpenVLA-7B-OFT` (0-Shot) | Macro SR (%) | 41.05% (±3.55)<br>9.20% | **46.47% (±1.01)**<br>**14.20%** | **+5.42 pp / +54.3% rel.** (3.5× lower var.; **9–20× faster** than cloud coding harnesses) |
 | **Embodied Robotics (`EvoRobot`)** | LIBERO-Plus (7-Dim OOD) & Std. ID | `π0.5` (3.35B) | All-7 / Init / ID SR | 50.89% / 25.00% / 85.0% | **58.93% / 68.75% / 85.0%** | **+8.04 pp / +43.75 pp** (100% ID preservation; -8.5% steps) |
 | **General Agents (`EvoAgent`)** | ALFWorld (Seen 140 / Unseen 134) | `Seed-AlfWorld-3B` | Success Rate (%) | 91.43% / 91.79% | **95.71% / 95.52%** | **-50.0% / -45.5% error reduction** (100% fail recall at 2.8 μs/step) |
