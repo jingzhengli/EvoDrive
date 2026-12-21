@@ -43,7 +43,7 @@ A warning can identify a useful time to request guidance. For example, 71.5% of 
 
 - **Coverage.** Extending the SafeDriveVLA timeout from 2,700 to 14,400 seconds on unresolved routes added 22 scored routes and 13 clean completions. Counting unresolved routes as failures gives 59.55% SR for SafeDriveVLA and 72.73% for SimLingo.
 - **Matched comparisons.** On 143 Bench2Drive routes scored with both skill policies and the same fallback, Stage 1 and Stage 3 achieved 121 and 122 successes, respectively. On 174 matched Fail2Drive routes (88 ID, 86 OOD), SafeDriveVLA succeeded on 123 routes alone and 146 with EvoDrive.
-- **Runtime.** In a separate 198-route Bench2Drive audit, the verifier flagged all 33 routes with a collision and queried the skill policy 759 times in 127,927 ticks. A flag anywhere on a route counts toward coverage, regardless of warning lead time.
+- **Runtime.** In a separate 198-route Bench2Drive audit, the verifier flagged 186 routes, including all 33 routes with a collision, and queried the skill policy 759 times in 127,927 ticks. A flag anywhere on a route counts toward coverage, regardless of warning lead time.
 
 ---
 
