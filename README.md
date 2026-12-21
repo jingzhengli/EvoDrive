@@ -25,7 +25,7 @@ A warning can identify a useful time to request guidance. For example, 71.5% of 
 
 | Domain | Benchmark & Split | Frozen Base Model | Primary Metric | Frozen Base | + EvoHarness (Ours) | Highlight |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Autonomous Driving (`EvoDrive`)** | Bench2Drive | `SafeDriveVLA`<br>`SimLingo` | DS / SR (%) | 88.16 / 68.64%<br>85.07 / 67.27%<br>Published, 220 routes | **94.27 / 84.31%** (153/220)<br>**93.90 / 83.77%** (191/220) | Five-ability mean of **80.36% / 78.92%** on scored routes. Coverage differs from published results. |
+| **Autonomous Driving (`EvoDrive`)** | Bench2Drive | `SafeDriveVLA`<br>`SimLingo` | DS / SR (%) | 88.16 / 68.64%<br>85.07 / 67.27%<br>Published, 220 routes | **94.34 / 84.52%** (155/220)<br>**93.90 / 83.77%** (191/220) | Five-ability mean of **80.57% / 78.92%** on scored routes. Coverage differs from published results. |
 | **Autonomous Driving (`EvoDrive`)** | Fail2Drive (ID + OOD) | `SafeDriveVLA` (174 matched)<br>`SimLingo` (191/200) | OOD DS / Avg. SR | 74.9 / 70.7%<br>71.7 / 67.2% (published) | **83.5 / 83.9%**<br>**75.4 / 71.7%** | **+13.2 pp matched SR** for SafeDriveVLA (28 wins / 5 losses) |
 | **Embodied Robotics (`EvoRobot`)** | LIBERO-Pro (8 suites) | `π0.5` (3 seeds)<br>`OpenVLA-7B-OFT` (zero-shot) | Macro SR (%) | 41.05% (±3.56)<br>9.20% | **46.47% (±1.02)**<br>**14.20%** | **+5.42 pp / +5.00 pp** (π0.5 mean ± SD over seeds, OpenVLA-OFT +54.3% relative) |
 | **Embodied Robotics (`EvoRobot`)** | LIBERO-Plus (7-Dim OOD) & Std. ID | `π0.5` (3.35B) | All-7 / Init / ID SR | 50.89% / 25.00% / 85.0% | **58.93% / 68.75% / 85.0%** | **+8.04 pp / +43.75 pp** (ID unchanged, 8.5% fewer OOD steps) |
@@ -33,16 +33,16 @@ A warning can identify a useful time to request guidance. For example, 71.5% of 
 | **General Agents (`EvoAgent`)** | Official WebShop (Full N=500) | `GiGPO-7B-RL` | Score / Exact SR | 78.81 / 68.00% | **82.79 / 72.20%** | **+3.98 Score / +4.20 pp SR** (Zero category regressions) |
 | **General Agents (`EvoAgent`)** | HotpotQA (ID) & 2Wiki (OOD) | `ZeroSearch-7B-RL` | EM / F1 | 38.67 / 49.31<br>38.33 / 45.32 | **44.67 / 56.57**<br>**42.67 / 49.57** | **+6.00 pp ID / +4.33 pp OOD** (300 questions each) |
 
-### Driving results as of 21 December 2026, 01:52 UTC
+### Driving results as of 21 December 2026, 07:10 UTC
 
 | Bench2Drive with EvoDrive | Scored | Clean completions | DS | SR | Collision routes | Five-ability mean |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | SafeDriveVLA, first pass | 133/220 | 118 | 96.31 | 88.72% | 4 (3.01%) | 83.90% |
-| SafeDriveVLA, including retries | 153/220 | 129 | 94.27 | 84.31% | 7 (4.58%) | 80.36% |
+| SafeDriveVLA, including retries | 155/220 | 131 | 94.34 | 84.52% | 7 (4.52%) | 80.57% |
 | SimLingo | 191/220 | 160 | 93.90 | 83.77% | 12 (6.28%) | 78.92% |
 
-- **Coverage.** Extending the SafeDriveVLA timeout from 2,700 to 14,400 seconds on unresolved routes added 20 scored routes and 11 clean completions. Counting unresolved routes as failures gives 58.64% SR for SafeDriveVLA and 72.73% for SimLingo.
-- **Matched comparisons.** On 142 Bench2Drive routes scored with both skill policies and the same fallback, Stage 1 and Stage 3 achieved 120 and 121 successes, respectively. On 174 matched Fail2Drive routes (88 ID, 86 OOD), SafeDriveVLA succeeded on 123 routes alone and 146 with EvoDrive.
+- **Coverage.** Extending the SafeDriveVLA timeout from 2,700 to 14,400 seconds on unresolved routes added 22 scored routes and 13 clean completions. Counting unresolved routes as failures gives 59.55% SR for SafeDriveVLA and 72.73% for SimLingo.
+- **Matched comparisons.** On 143 Bench2Drive routes scored with both skill policies and the same fallback, Stage 1 and Stage 3 achieved 121 and 122 successes, respectively. On 174 matched Fail2Drive routes (88 ID, 86 OOD), SafeDriveVLA succeeded on 123 routes alone and 146 with EvoDrive.
 - **Runtime.** In a separate 198-route Bench2Drive audit, the verifier flagged all 33 routes with a collision and queried the skill policy 759 times in 127,927 ticks. A flag anywhere on a route counts toward coverage, regardless of warning lead time.
 
 ---
