@@ -42,9 +42,7 @@
         <h1 class="hero-title">
           <span class="gradient-text">EvoHarness</span>: Sparse Risk-Triggered Skill Policies with Counterfactual Self-Evolution for Frozen Agents &amp; VLAs
         </h1>
-        <p class="hero-subtitle" data-en="One unified self-evolving runtime harness paradigm—keeping base LLM agents and physical VLAs 100% frozen, monitoring risk with near-zero overhead, guiding sparse failure recovery in structured natural language, and evolving continually from matched-state counterfactual rollouts." data-zh="一套横跨数字世界与物理世界的统一运行时自进化护栏范式：100% 冻结底层智能体与 VLA 权重，以极低开销实时监测风险，在关键错误步按需注入结构化自然语言技能引导，并通过同状态反事实回放持续自我进化。">
-          One unified self-evolving runtime harness paradigm—keeping base LLM agents and physical VLAs 100% frozen, monitoring risk with near-zero overhead, guiding sparse failure recovery in structured natural language, and evolving continually from matched-state counterfactual rollouts.
-        </p>
+        <p class="hero-subtitle" data-en="EvoHarness keeps the executor frozen. A monitor flags risky decisions, a skill policy suggests a recovery or abstains, and paired rollouts on training tasks guide updates to that policy." data-zh="EvoHarness 冻结底层执行器。监测器识别风险后，技能策略给出纠偏建议或选择弃权。训练任务上的配对回放用于更新技能策略。">EvoHarness keeps the executor frozen. A monitor flags risky decisions, a skill policy suggests a recovery or abstains, and paired rollouts on training tasks guide updates to that policy.</p>
 
         <!-- Three Domain Jump Pills -->
         <div class="domain-badges">
@@ -84,21 +82,19 @@
             <div class="kpi-sub" data-en="0% base-weight retraining · Zero-shot cross-model transfer" data-zh="底层权重 0% 重训 · 全场景支持跨模型零样本迁移">0% base-weight retraining · Zero-shot cross-model transfer</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">96.31 DS <span class="kpi-delta">88.7% SR</span></div>
-            <div class="kpi-label" data-en="Autonomous Driving (EvoDrive)" data-zh="自动驾驶闭环提升 (EvoDrive)">Autonomous Driving (EvoDrive)</div>
-            <div class="kpi-sub" data-en="+20.1 pp B2D SR · +13.2 pp matched Fail2Drive SR" data-zh="Bench2Drive 最高 88.7% SR · Fail2Drive 同路线 +13.2 pp">
-              +20.1 pp B2D SR · +13.2 pp matched Fail2Drive SR
-            </div>
+            <div class="kpi-value">94.27 DS <span class="kpi-delta">84.31% SR</span></div>
+            <div class="kpi-label" data-en="SafeDriveVLA + EvoDrive" data-zh="SafeDriveVLA + EvoDrive">SafeDriveVLA + EvoDrive</div>
+            <div class="kpi-sub" data-en="Bench2Drive · 153/220 scored · Fail2Drive +13.2 pp on 174 matched routes" data-zh="Bench2Drive 已计分 153/220 条 · Fail2Drive 174 条配对路线成功率提升 13.2 个百分点">Bench2Drive · 153/220 scored · Fail2Drive +13.2 pp on 174 matched routes</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-value">+54.3% <span class="kpi-delta">9–20&times; Faster</span></div>
+            <div class="kpi-value">+5.42 pp <span class="kpi-delta">46.47% SR</span></div>
             <div class="kpi-label" data-en="Embodied Robotics (EvoRobot)" data-zh="具身操作泛化与效率 (EvoRobot)">Embodied Robotics (EvoRobot)</div>
-            <div class="kpi-sub" data-en="Cross-VLA OOD gain · +43.8 pp Init OOD · Single RTX 4090" data-zh="跨 VLA 零样本提升 54.3% · 比云端代码方案快 9–20 倍">Cross-VLA OOD gain · +43.8 pp Init OOD · Single RTX 4090</div>
+            <div class="kpi-sub" data-en="LIBERO-Pro · 3 seeds with π₀.₅ · +5.00 pp on OpenVLA-OFT" data-zh="LIBERO-Pro · π₀.₅ 三个种子均值 · OpenVLA-OFT 提升 5.00 个百分点">LIBERO-Pro · 3 seeds with π₀.₅ · +5.00 pp on OpenVLA-OFT</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-value">-50.0% <span class="kpi-delta">2.8 &mu;s Monitor</span></div>
             <div class="kpi-label" data-en="General RL Agents (EvoAgent)" data-zh="通用 RL 智能体残余错误削减">General RL Agents (EvoAgent)</div>
-            <div class="kpi-sub" data-en="ALFWorld 95.7% SR · WebShop 82.8 · Search-QA +6.0 pp EM" data-zh="ALFWorld 95.7% · WebShop 82.8 · 多跳问答 +6.0 pp">ALFWorld 95.7% SR · WebShop 82.8 · Search-QA +6.0 pp EM</div>
+            <div class="kpi-sub" data-en="ALFWorld seen errors · WebShop 82.79 · HotpotQA +6.00 pp EM" data-zh="ALFWorld 已见任务错误减半 · WebShop 82.79 · HotpotQA 精确匹配率提升 6.00 个百分点">ALFWorld seen errors · WebShop 82.79 · HotpotQA +6.00 pp EM</div>
           </div>
         </div>
       </div>
@@ -109,20 +105,14 @@
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-en="01 · Unified Motivation" data-zh="01 · 核心洞见与研究动机">01 · Unified Motivation</span>
-          <h2 data-en="Strong Agents Act Properly on Most Steps—Failures Stem from Rare Critical Error States" data-zh="强基座在绝大多数常规步骤表现可靠——任务失败源于少数关键错误状态">
-            Strong Agents Act Properly on Most Steps—Failures Stem from Rare Critical Error States
-          </h2>
-          <p class="section-desc" data-en="Across household planning, web shopping, multi-hop search, 7-DoF robotic manipulation, and closed-loop autonomous driving, strong specialist agents already handle 78%–99% of routine steps properly. Task failures and collisions arise when a single misstep triggers repetitive loops, OOD stalls, or safety hazards." data-zh="无论是在家居规划、网页购物、多跳检索，还是在 7-DoF 机械臂操作与自动驾驶闭环中，强基座模型在 78%–99% 的常规步骤中本身已足够可靠；真正的失败与碰撞往往源于极少数关键错误步引发的死循环、分布外悬停卡死或长尾交通冲突。">
-            Across household planning, web shopping, multi-hop search, 7-DoF robotic manipulation, and closed-loop autonomous driving, strong specialist agents already handle <strong>78%–99% of routine steps</strong> properly. Task failures and collisions arise when a single misstep triggers repetitive loops, OOD stalls, or safety hazards.
-          </p>
+          <h2 data-en="Which decisions call for help?" data-zh="哪些决策需要干预？">Which decisions call for help?</h2>
+          <p class="section-desc" data-en="On WebShop, 71.5% of unguided episodes with a warning failed, compared with 12.5% of episodes without a warning. The monitor caught 118 of 160 failures. A separate skill policy decides how to respond when it receives a warning." data-zh="在 WebShop 无引导评测中，出现预警的轨迹失败率为 71.5%，未出现预警的为 12.5%。监测器检出了 160 次失败中的 118 次。收到预警后，独立的技能策略决定如何响应。">On WebShop, 71.5% of unguided episodes with a warning failed, compared with 12.5% of episodes without a warning. The monitor caught 118 of 160 failures. A separate skill policy decides how to respond when it receives a warning.</p>
         </div>
 
         <div class="two-col-motivation">
           <figure class="paper-figure compact-figure">
             <img src="assets/images/unified_diagnostic.png" alt="Rare error steps drive task failures and comparison of agent self-evolution paradigms" class="zoomable" />
-            <figcaption data-en="Figure 1. (a) Trajectories encountering even one rare error step suffer 1.7×–5.7× higher failure rates across digital and physical domains. (b) EvoHarness intervenes sparsely only upon detected runtime risk." data-zh="图 1. (a) 跨越数字与具身场景，一旦出现罕见关键错误步，任务失败率激增 1.7–5.7 倍；(b) EvoHarness 常规步零成本放行，仅在检测到风险时稀疏介入纠偏。">
-              <strong>Figure 1.</strong> (a) Trajectories encountering even one rare error step suffer 1.7&times;–5.7&times; higher failure rates across digital and physical domains. (b) EvoHarness intervenes sparsely only upon detected runtime risk.
-            </figcaption>
+            <figcaption data-en="Figure 1. Episodes with a warning have higher failure rates on Search-QA, LIBERO-Pro and WebShop. The monitor identifies opportunities for recovery. A warning alone does not establish the cause of a failure." data-zh="图 1. 在 Search-QA、LIBERO-Pro 和 WebShop 上，出现预警的轨迹失败率更高。监测器用于筛选潜在纠偏机会，单次预警不足以确定失败原因。">Figure 1. Episodes with a warning have higher failure rates on Search-QA, LIBERO-Pro and WebShop. The monitor identifies opportunities for recovery. A warning alone does not establish the cause of a failure.</figcaption>
           </figure>
 
           <div class="paradigm-stack">
@@ -137,9 +127,7 @@
             <div class="info-card card-amber">
               <div class="card-badge badge-amber" data-en="Limit 2 · Episode-Wide Prompts &amp; Static Rules" data-zh="局限 2 · 全程静态提示词与固定规则护栏">Limit 2 · Episode-Wide Prompts &amp; Static Rules</div>
               <h3 data-en="Disturbs Routine Execution &amp; Cannot Evolve" data-zh="干扰常规步骤，且无法从闭环经验中进化">Disturbs Routine Execution &amp; Cannot Evolve</h3>
-              <p data-en="Prepending retrieved text memories on every step disturbs the 80%+ routine steps strong agents already solve (dropping OOD accuracy by up to 16 pp), while alert-only monitors and static rule harnesses cannot learn new recovery skills." data-zh="在每一步无差别注入静态文本记忆会严重干扰强基座原本做对的常规步骤（在 OOD 上甚至导致 16 pp 性能暴跌）；而仅报警监控器与固定规则库无法从新失败中持续学习脱险策略。">
-                Prepending retrieved text memories on every step disturbs the 80%+ routine steps strong agents already solve (dropping OOD accuracy by up to 16 pp), while alert-only monitors and static rule harnesses cannot learn new recovery skills.
-              </p>
+              <p data-en="In a 100-question 2WikiMultiHopQA ablation, an episode-wide static prompt reduced exact match from 47% to 31%. Fixed alert rules also need an explicit mechanism to learn from new failures." data-zh="在 2WikiMultiHopQA 的 100 题消融实验中，全程静态提示使精确匹配率从 47% 降至 31%。固定预警规则还需额外的学习机制才能利用新的失败经历。">In a 100-question 2WikiMultiHopQA ablation, an episode-wide static prompt reduced exact match from 47% to 31%. Fixed alert rules also need an explicit mechanism to learn from new failures.</p>
             </div>
 
             <div class="info-card card-teal">
@@ -196,12 +184,8 @@
             <div class="stage-num">Stage 2</div>
             <h3 data-en="Zero-Privilege Runtime Monitoring &amp; Sparse Guidance" data-zh="阶段二：零特权运行时监控与稀疏引导">Zero-Privilege Runtime Monitoring &amp; Sparse Guidance</h3>
             <ul>
-              <li data-en="A lightweight domain monitor M / V screens every step with zero simulator object truth and zero LLM calls during normal execution (microseconds in text/robotics; 5Hz 3D rollout in driving)." data-zh="轻量级运行时监控器 M / V 在零仿真器真值特权下实时筛查，常规步骤零大模型开销（文本/机械臂仅需微秒级，自动驾驶采用车载 3D 感知前向推演）。">
-                A lightweight monitor <em>&Mscr; / &Vscr;</em> screens every step with <strong>zero simulator ground truth</strong> and <strong>zero LLM calls</strong> during normal execution.
-              </li>
-              <li data-en="Queried only when risk is flagged (0.59%–22% of steps), G_φ either outputs ABSTAIN to suppress false alarms or injects a concise natural-language skill via thin adapter A_j." data-zh="仅在触发风险时调用 G_φ（占总步数 0.59%–22%）：若输出 ABSTAIN 则原样放行以抑制误报；若输出 GENERATE 则经轻量适配器 A_j 注入语言引导。">
-                Queried only on risk triggers (<code>0.59%–22%</code> of steps), <em>G<sub>&phi;</sub></em> either outputs <code>ABSTAIN</code> or injects structured language guidance via thin adapter <em>A<sub>j</sub></em>.
-              </li>
+              <li data-en="A domain monitor uses observable inputs to screen actions. It runs in microseconds for text and proprioception. Driving adds onboard perception and trajectory checks at 5 Hz." data-zh="监测器仅使用部署时可观测的输入。文本与本体感知检查耗时为微秒级，驾驶场景还需以 5 Hz 运行车载感知和轨迹验证。">A domain monitor uses observable inputs to screen actions. It runs in microseconds for text and proprioception. Driving adds onboard perception and trajectory checks at 5 Hz.</li>
+              <li data-en="On a warning, the skill policy can return ABSTAIN or issue guidance. Calls ranged from 0.59 per 100 control ticks in a driving audit to 22.2 per 100 steps on HotpotQA." data-zh="风险触发后，技能策略可返回 ABSTAIN 或生成引导。驾驶审计中每 100 个控制周期调用 0.59 次，HotpotQA 每 100 步调用 22.2 次。">On a warning, the skill policy can return ABSTAIN or issue guidance. Calls ranged from 0.59 per 100 control ticks in a driving audit to 22.2 per 100 steps on HotpotQA.</li>
               <li data-en="In physical VLA domains (robotics &amp; driving), unified verification and low-level controllability primitives seamlessly handle cases where frozen VLAs hit kinematic or moving-brake limits." data-zh="在连续物理控制场景（具身与自动驾驶）中，结合 3D 空间接地与统一物理验证的可控性运动基元兜底，突破冻结 VLA 的运动学或动态制动瓶颈。">
                 In physical VLA domains, unified verification and controllability primitives seamlessly resolve frozen-VLA kinematic or moving-brake limits.
               </li>
@@ -215,9 +199,7 @@
               <li data-en="Offline SFT never sees whether frozen F_θ actually follows G_φ0 online, while full-episode rewards confound mid-episode guidance with base-agent luck." data-zh="离线 SFT 无法预知冻结基座在线是否真正遵循引导，而整局结果奖励又难以区分收益来自技能引导还是基座自身运气。">
                 Offline SFT never observes closed-loop compliance, while episode-level rewards confound skill benefit with base-agent luck.
               </li>
-              <li data-en="At each triggered state s_t, we restore the exact environment state and branch Unguided (τ_base) vs. Skill-Guided (τ_guided) rollouts to measure true causal gain ΔR = R_guided - R_base." data-zh="在每次触发状态 s_t 精确恢复环境，并行分支「无引导基线 τ_base」与「技能引导 τ_guided」双臂推演，直接度量步骤级因果净收益 ΔR = R_guided - R_base。">
-                From identical state <em>s<sub>t</sub></em>, we branch <strong>Unguided</strong> (<em>&tau;<sub>base</sub></em>) vs. <strong>Skill-Guided</strong> (<em>&tau;<sub>guided</sub></em>) rollouts to isolate causal gain <em>&Delta;R = R<sub>guided</sub> &minus; R<sub>base</sub></em>.
-              </li>
+              <li data-en="We compare guided and unguided continuations from matched training prefixes. MuJoCo restores a saved state. CARLA replays the prefix and checks that the traffic conditions match." data-zh="从相匹配的训练轨迹前缀比较有无引导时的后续表现。MuJoCo 恢复保存状态，CARLA 重放前缀并核对交通条件。">We compare guided and unguided continuations from matched training prefixes. MuJoCo restores a saved state. CARLA replays the prefix and checks that the traffic conditions match.</li>
               <li data-en="Only teacher-audited positive rescues (ΔR ≥ δ) and hard-negative ABSTAIN cases update G_φ alongside D_0 replay, promoted strictly via held-out validation gating." data-zh="仅保留通过教师审核的因果正样本（ΔR ≥ δ）与困难负样本弃权案例，混合初始集 D_0 增量更新 LoRA，并经独立验证集门控无退化后晋级。">
                 Teacher-audited rescues (<em>&Delta;R &ge; &delta;</em>) + <em>D<sub>0</sub></em> replay incrementally update LoRA weights under held-out validation gating.
               </li>
@@ -248,7 +230,7 @@
                 <td><strong data-en="Zero-Privilege Monitor (M / V)" data-zh="零特权风险监控器 (M / V)">Zero-Privilege Monitor (<em>&Mscr; / &Vscr;</em>)</strong></td>
                 <td>2.8–14.5 &mu;s CPU check (invalid syntax, state–action loops, ungrounded answers)</td>
                 <td>&lt;20 &mu;s proprioceptive detector (motion stall, empty-air grasp, failed release)</td>
-                <td>5Hz onboard 3D perception + UKF + HD-map 1.5s rollout (100% collision recall)</td>
+                <td>5Hz onboard 3D perception + UKF + HD-map 1.5s rollout (33/33 collision routes flagged in a separate audit)</td>
               </tr>
               <tr>
                 <td><strong data-en="Skill Policy &amp; Output (G_φ)" data-zh="技能策略与结构化输出 (G_φ)">Skill Policy &amp; Output (<em>G<sub>&phi;</sub></em>)</strong></td>
@@ -279,12 +261,8 @@
       <div class="container">
         <div class="section-head">
           <span class="section-tag" data-en="03 · Experimental Validation Across 3 Domains" data-zh="03 · 三大场景九大基准实验结果">03 · Experimental Validation Across 3 Domains</span>
-          <h2 data-en="Consistent Gains Across 9 Benchmarks &amp; 9 Frozen Specialist Backbones" data-zh="在 9 大评测基准与 9 种冻结专家模型上取得全面一致提升">
-            Consistent Gains Across 9 Benchmarks &amp; 9 Frozen Specialist Backbones
-          </h2>
-          <p class="section-desc" data-en="Summary across all three domains, followed by interactive deep-dive tabs with full baseline comparisons, OOD generalization breakdowns, cross-model zero-shot transfer, and efficiency curves." data-zh="下方首先给出三大场景核心数值总表，随后可通过交互标签页分别查看自动驾驶、具身机械臂与通用数字智能体的完整基线对比、分布外泛化与效率分析图表。">
-            Summary across all three domains, followed by interactive deep-dive tabs with full baseline comparisons, OOD generalization breakdowns, cross-model zero-shot transfer, and efficiency curves.
-          </p>
+          <h2 data-en="Results on Nine Benchmarks" data-zh="九项基准实验结果">Results on Nine Benchmarks</h2>
+          <p class="section-desc" data-en="The Bench2Drive snapshot includes routes scored by 21 December 2026 at 01:52 UTC. Published baselines cover the full suite, so the route sets differ. The Fail2Drive gain for SafeDriveVLA uses 174 identical routes." data-zh="Bench2Drive 使用截至 2026 年 12 月 21 日 09:52（北京时间）的已计分路线，公开基线覆盖完整评测集，两者路线范围不同。Fail2Drive 上 SafeDriveVLA 的增益来自相同的 174 条路线。">The Bench2Drive snapshot includes routes scored by 21 December 2026 at 01:52 UTC. Published baselines cover the full suite, so the route sets differ. The Fail2Drive gain for SafeDriveVLA uses 174 identical routes.</p>
         </div>
 
         <!-- Executive Summary Table Across All 3 Domains -->
@@ -305,30 +283,30 @@
             <tbody>
               <tr class="row-ours">
                 <td><strong>Autonomous Driving</strong></td>
-                <td>Bench2Drive (Scored Routes)</td>
-                <td><code>SafeDriveVLA</code> (133/220)<br/><code>SimLingo</code> (191/220)</td>
+                <td>Bench2Drive</td>
+                <td><code>SafeDriveVLA</code><br/><code>SimLingo</code></td>
                 <td>Driving Score / SR (%)</td>
-                <td>88.16 / 68.64%<br/>85.07 / 67.27%</td>
-                <td><strong>96.31 / 88.72%</strong><br/><strong>93.90 / 83.77%</strong></td>
-                <td><span class="delta-inline">+20.08 pp / +16.50 pp SR</span><br/><small>83.90% &amp; 78.92% Ability Mean; 0.59% query</small></td>
+                <td>88.16 / 68.64%<br/>85.07 / 67.27%<br/><small>Published · 220 routes</small></td>
+                <td><strong>94.27 / 84.31%</strong> (153/220)<br/><strong>93.90 / 83.77%</strong> (191/220)</td>
+                <td>80.36% / 78.92%<br/><small>Five-ability mean on scored routes</small></td>
               </tr>
               <tr>
                 <td><strong>Autonomous Driving</strong></td>
-                <td>Fail2Drive (Zero-Leakage OOD)</td>
+                <td>Fail2Drive (ID + OOD)</td>
                 <td><code>SafeDriveVLA</code> (174 Matched)<br/><code>SimLingo</code> (191/200)</td>
                 <td>OOD DS / Avg. SR (%)</td>
-                <td>74.9 / 70.7%<br/>71.7 / 67.2%</td>
+                <td>74.9 / 70.7%<br/>71.7 / 67.2% (published)</td>
                 <td><strong>83.5 / 83.9%</strong><br/><strong>75.4 / 71.7%</strong></td>
-                <td><span class="delta-inline">+13.2 pp / +4.5 pp SR</span><br/><small>+23 net rescues (28 wins / 5 losses)</small></td>
+                <td><span class="delta-inline">SafeDriveVLA +13.2 pp SR</span><br/><small>28 wins / 5 losses on matched routes</small></td>
               </tr>
               <tr class="row-ours">
                 <td><strong>Embodied Robotics</strong></td>
                 <td>LIBERO-Pro (8-Suite OOD, 3-Seed)</td>
                 <td><code>&pi;<sub>0.5</sub></code> / <code>OpenVLA-7B-OFT</code> (0-Shot)</td>
                 <td>Macro SR (%)</td>
-                <td>41.05% (&pm;3.55)<br/>9.20%</td>
-                <td><strong>46.47% (&pm;1.01)</strong><br/><strong>14.20%</strong></td>
-                <td><span class="delta-inline">+5.42 pp / +54.3% Rel.</span><br/><small>3.5&times; lower var.; 9–20&times; faster than cloud</small></td>
+                <td>41.05% (&pm;3.56)<br/>9.20%</td>
+                <td><strong>46.47% (&pm;1.02)</strong><br/><strong>14.20%</strong></td>
+                <td><span class="delta-inline">+5.42 pp / +5.00 pp</span><br/><small>π<sub>0.5</sub> mean ± SD over 3 seeds · OpenVLA-OFT zero-shot transfer</small></td>
               </tr>
               <tr>
                 <td><strong>Embodied Robotics</strong></td>
@@ -337,7 +315,7 @@
                 <td>All-7 OOD / Init OOD / ID</td>
                 <td>50.89% / 25.00% / 85.0%</td>
                 <td><strong>58.93% / 68.75% / 85.0%</strong></td>
-                <td><span class="delta-inline">+8.04 pp / +43.75 pp</span><br/><small>100% ID preservation; -8.5% steps</small></td>
+                <td><span class="delta-inline">+8.04 pp / +43.75 pp</span><br/><small>ID unchanged · 8.5% fewer OOD steps</small></td>
               </tr>
               <tr class="row-ours">
                 <td><strong>General Agents</strong></td>
@@ -364,7 +342,7 @@
                 <td>Exact Match / F1</td>
                 <td>38.67 / 49.31 (ID)<br/>38.33 / 45.32 (OOD)</td>
                 <td><strong>44.67 / 56.57 (ID)</strong><br/><strong>42.67 / 49.57 (OOD)</strong></td>
-                <td><span class="delta-inline">+6.00 pp ID / +4.34 pp OOD</span><br/><small>Up to +11.0 pp EM with 7B G_φ1</small></td>
+                <td><span class="delta-inline">+6.00 pp ID / +4.33 pp OOD</span><br/><small>300 questions per split</small></td>
               </tr>
             </tbody>
           </table>
@@ -381,29 +359,36 @@
         <div class="res-panel active" id="res-drive">
           <div class="chart-card">
             <div class="chart-header">
-              <h3 data-en="Bench2Drive Closed-Loop Comparison: Driving Score (DS) &amp; Success Rate (SR %)" data-zh="Bench2Drive 闭环对比：驾驶综合得分 (DS) 与任务成功率 (SR %)">
-                Bench2Drive Closed-Loop Comparison: Driving Score (DS) &amp; Success Rate (SR %)
-              </h3>
+              <h3 data-en="Bench2Drive · Scored routes and published references" data-zh="Bench2Drive 已计分路线与公开基线">Bench2Drive · Scored routes and published references</h3>
               <div class="chart-legend">
                 <span class="legend-item"><span class="swatch swatch-ds"></span>Driving Score (DS)</span>
                 <span class="legend-item"><span class="swatch swatch-sr"></span>Success Rate (SR %)</span>
               </div>
             </div>
+            <p style="margin-bottom: 16px; color: var(--text-muted); font-size: 0.9rem;" data-en="SafeDriveVLA completed 118 of 133 scored routes cleanly on the first pass (2,700 s limit). Retrying unresolved routes with a 14,400 s limit added 20 scores and 11 clean completions. The combined result includes all 153 scored routes, with 67 unresolved." data-zh="SafeDriveVLA 首轮每条路线限时 2,700 秒，计分 133 条，其中 118 条无违规完成。将未解决路线的重试时限延长至 14,400 秒后，新增计分 20 条，其中 11 条无违规完成。累计已计分 153 条，尚有 67 条未解决。">SafeDriveVLA completed 118 of 133 scored routes cleanly on the first pass (2,700 s limit). Retrying unresolved routes with a 14,400 s limit added 20 scores and 11 clean completions. The combined result includes all 153 scored routes, with 67 unresolved.</p>
             <div class="bar-chart">
               <div class="bar-row is-ours">
-                <div class="bar-label">SafeDriveVLA + EvoDrive <em>(G<sub>&phi;1</sub>, 133/220)</em></div>
+                <div class="bar-label">SafeDriveVLA + EvoDrive<br/><em><span data-en="With retries · 153/220" data-zh="含重试 · 153/220">With retries · 153/220</span></em></div>
                 <div class="bar-tracks">
-                  <div class="track"><div class="fill fill-ds" style="width: 96.31%"><span>96.31 (+8.15)</span></div></div>
-                  <div class="track"><div class="fill fill-sr" style="width: 88.72%"><span>88.72% (+20.08 pp)</span></div></div>
+                  <div class="track"><div class="fill fill-ds" style="width: 94.27%"><span>94.27</span></div></div>
+                  <div class="track"><div class="fill fill-sr" style="width: 84.31%"><span>84.31% (129/153)</span></div></div>
                 </div>
               </div>
               <div class="bar-row is-ours">
-                <div class="bar-label">SimLingo + EvoDrive <em>(G<sub>&phi;1</sub>, 191/220)</em></div>
+                <div class="bar-label">SafeDriveVLA + EvoDrive<br/><em><span data-en="First pass · 133/220" data-zh="首轮 · 133/220">First pass · 133/220</span></em></div>
                 <div class="bar-tracks">
-                  <div class="track"><div class="fill fill-ds" style="width: 93.90%"><span>93.90 (+8.83)</span></div></div>
-                  <div class="track"><div class="fill fill-sr" style="width: 83.77%"><span>83.77% (+16.50 pp)</span></div></div>
+                  <div class="track"><div class="fill fill-ds" style="width: 96.31%"><span>96.31</span></div></div>
+                  <div class="track"><div class="fill fill-sr" style="width: 88.72%"><span>88.72% (118/133)</span></div></div>
                 </div>
               </div>
+              <div class="bar-row is-ours">
+                <div class="bar-label">SimLingo + EvoDrive<br/><em>191/220</em></div>
+                <div class="bar-tracks">
+                  <div class="track"><div class="fill fill-ds" style="width: 93.90%"><span>93.90</span></div></div>
+                  <div class="track"><div class="fill fill-sr" style="width: 83.77%"><span>83.77% (160/191)</span></div></div>
+                </div>
+              </div>
+              <small data-en="Published results on 220 routes · Different route coverage limits direct comparison." data-zh="公开基线覆盖 220 条路线，路线覆盖差异限制了直接比较。">Published results on 220 routes · Different route coverage limits direct comparison.</small>
               <div class="bar-row">
                 <div class="bar-label">LinkVLA <span class="tag-sm">VLA</span></div>
                 <div class="bar-tracks">
@@ -433,26 +418,27 @@
                 </div>
               </div>
               <div class="bar-row">
-                <div class="bar-label">AutoVLA / ORION <span class="tag-sm">VLA</span></div>
+                <div class="bar-label">AutoVLA <span class="tag-sm">VLA</span></div>
                 <div class="bar-tracks">
                   <div class="track"><div class="fill fill-ds muted" style="width: 78.84%"><span>78.84</span></div></div>
                   <div class="track"><div class="fill fill-sr muted" style="width: 57.73%"><span>57.73%</span></div></div>
                 </div>
               </div>
             </div>
+            <p style="margin-top: 14px; color: var(--text-muted); font-size: 0.87rem;" data-en="Counting all unresolved routes as failures gives 58.64% SR for SafeDriveVLA + EvoDrive (129/220) and 72.73% for SimLingo + EvoDrive (160/220)." data-zh="若所有未解决路线均计失败，SafeDriveVLA + EvoDrive 成功率为 58.64%（129/220），SimLingo + EvoDrive 为 72.73%（160/220）。">Counting all unresolved routes as failures gives 58.64% SR for SafeDriveVLA + EvoDrive (129/220) and 72.73% for SimLingo + EvoDrive (160/220).</p>
           </div>
 
           <div class="two-col-stats">
             <div class="stat-panel">
-              <h3 data-en="Zero-Leakage Fail2Drive Long-Tail Generalization (100 Paired ID/OOD Routes)" data-zh="Fail2Drive 零泄漏长尾场景泛化表现（100 对 ID/OOD 路线）">Zero-Leakage Fail2Drive Long-Tail Generalization</h3>
+              <h3 data-en="Fail2Drive · 100 ID/OOD pairs in the full suite" data-zh="Fail2Drive 完整评测集含 100 对 ID/OOD 路线">Fail2Drive · 100 ID/OOD pairs in the full suite</h3>
               <table class="results-table compact-table">
                 <thead>
                   <tr>
                     <th>Method</th>
-                    <th>ID DS &uarr;</th>
-                    <th>OOD DS &uarr;</th>
-                    <th>Avg. DS &uarr;</th>
-                    <th>Avg. SR &uarr;</th>
+                    <th>ID&nbsp;DS&nbsp;&uarr;</th>
+                    <th>OOD&nbsp;DS&nbsp;&uarr;</th>
+                    <th>Avg.&nbsp;DS&nbsp;&uarr;</th>
+                    <th>Avg.&nbsp;SR&nbsp;&uarr;</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -489,48 +475,68 @@
                     <td><strong>87.1</strong></td>
                     <td><strong>75.4</strong></td>
                     <td><strong>81.4</strong></td>
-                    <td><strong>71.7%</strong> <span class="delta-inline">+4.5</span></td>
+                    <td><strong>71.7%</strong></td>
                   </tr>
                   <tr>
-                    <td>SafeDriveVLA (200/200 / 174 Matched)</td>
-                    <td>82.9 / 85.4</td>
-                    <td>73.2 / 74.9</td>
-                    <td>78.0 / 80.2</td>
-                    <td>67.5% / 70.7%</td>
+                    <td>SafeDriveVLA (200/200)</td>
+                    <td>82.9</td>
+                    <td>73.2</td>
+                    <td>78.0</td>
+                    <td>67.5%</td>
+                  </tr>
+                  <tr>
+                    <td>SafeDriveVLA (174 matched)</td>
+                    <td>85.4</td>
+                    <td>74.9</td>
+                    <td>80.2</td>
+                    <td>70.7%</td>
                   </tr>
                   <tr class="row-ours">
-                    <td><strong>SafeDriveVLA + EvoDrive (174 Matched)</strong></td>
+                    <td><strong>SafeDriveVLA + EvoDrive (174 matched)</strong></td>
                     <td><strong>91.4</strong></td>
                     <td><strong>83.5</strong></td>
                     <td><strong>87.5</strong></td>
-                    <td><strong>83.9%</strong> <span class="delta-inline">+13.2</span></td>
+                    <td><strong>83.9%</strong> <span class="delta-inline">+13.2&nbsp;pp</span></td>
                   </tr>
                 </tbody>
               </table>
+              <p style="margin-top: 14px; color: var(--text-muted); font-size: 0.85rem;" data-en="On the same 88 ID and 86 OOD routes, SafeDriveVLA success rose from 123/174 to 146/174. SimLingo’s published and guided scores use different route sets." data-zh="SafeDriveVLA 在相同的 88 条 ID 和 86 条 OOD 路线上，成功数从 123/174 升至 146/174。SimLingo 公开基线与引导结果的路线范围不同。">On the same 88 ID and 86 OOD routes, SafeDriveVLA success rose from 123/174 to 146/174. SimLingo’s published and guided scores use different route sets.</p>
             </div>
 
             <div class="stat-panel">
-              <h3 data-en="Multi-Ability &amp; Runtime Verification Audit" data-zh="多维驾驶能力与在线感知验证审计">Multi-Ability &amp; Runtime Verification Audit</h3>
+              <h3 data-en="Bench2Drive · SafeDriveVLA diagnostics" data-zh="Bench2Drive 诊断分析 · SafeDriveVLA">Bench2Drive · SafeDriveVLA diagnostics</h3>
               <ul class="audit-list">
                 <li>
-                  <span data-en="Multi-Ability Mean (SafeDriveVLA / SimLingo)" data-zh="五项交互驾驶能力均值 (SafeDriveVLA / SimLingo)">Multi-Ability Mean (SafeDriveVLA / SimLingo)</span>
-                  <strong class="ok">83.90% / 78.92% (+11.6)</strong>
+                  <span data-en="Five-ability mean · First pass / with retries" data-zh="五项能力均值 · 首轮 / 含重试">Five-ability mean · First pass / with retries</span>
+                  <strong class="ok">83.90% / 80.36%</strong>
                 </li>
                 <li>
-                  <span data-en="Merging, Overtake &amp; Brake SR (SafeDriveVLA + G_φ1)" data-zh="汇入 / 超车 / 紧急制动成功率">Merging, Overtake &amp; Brake SR (SafeDriveVLA + G_φ1)</span>
-                  <strong class="ok">91.2% Merge · 93.8% Overtake · 90.5% Brake</strong>
+                  <span data-en="Collision routes · First pass / with retries" data-zh="碰撞路线 · 首轮 / 含重试">Collision routes · First pass / with retries</span>
+                  <strong class="ok">4/133 (3.01%) · 7/153 (4.58%)</strong>
                 </li>
                 <li>
-                  <span data-en="Progressive Ablation DS (Base → Guid. → Fallback → Evolved)" data-zh="渐进消融 DS (基线 → 语言引导 → 物理兜底 → 自进化)">Progressive Ablation DS (Base &rarr; Guid. &rarr; Fallback &rarr; Evolved)</span>
-                  <strong class="ok">88.16 &rarr; 90.45 &rarr; 93.19 &rarr; 96.31</strong>
+                  <span data-en="Merge / overtake / brake · 153 routes" data-zh="汇入 / 超车 / 紧急制动 · 153 条路线">Merge / overtake / brake · 153 routes</span>
+                  <strong class="ok">85.71% / 93.94% / 83.33%</strong>
                 </li>
                 <li>
-                  <span data-en="Collision-route recall &amp; Skill query rate" data-zh="碰撞路线检出率与策略调用频率">Collision-route recall &amp; Skill query rate</span>
-                  <strong class="ok">100.0% (33/33) · 0.59% ticks (99.4% call-free)</strong>
+                  <span data-en="Give way / traffic signs · 153 routes" data-zh="让行 / 交通标志 · 153 条路线">Give way / traffic signs · 153 routes</span>
+                  <strong class="ok">60.00% / 78.81%</strong>
                 </li>
                 <li>
-                  <span data-en="Simulator dynamic-actor ground truth used" data-zh="动态障碍物仿真真值特权使用率">Simulator dynamic-actor ground truth used</span>
-                  <strong class="ok">0.00% (Onboard 3D + UKF only)</strong>
+                  <span data-en="Stage 1 → 3 SR · 142 matched routes, both with fallback" data-zh="阶段一 → 阶段三成功率 · 142 条均含兜底的配对路线">Stage 1 → 3 SR · 142 matched routes, both with fallback</span>
+                  <strong class="ok">84.51% → 85.21%</strong>
+                </li>
+                <li>
+                  <span data-en="Collision routes flagged · Separate 198-route audit" data-zh="碰撞路线出现预警 · 独立 198 条路线审计">Collision routes flagged · Separate 198-route audit</span>
+                  <strong class="ok">33/33 (100%)</strong>
+                </li>
+                <li>
+                  <span data-en="Skill calls per 100 ticks · Same audit" data-zh="每百个控制周期技能调用数 · 同一审计">Skill calls per 100 ticks · Same audit</span>
+                  <strong class="ok">0.59 (759 / 127,927)</strong>
+                </li>
+                <li>
+                  <span data-en="Wall time per tick · Five-route pilot" data-zh="单控制周期耗时 · 五条路线先导实验">Wall time per tick · Five-route pilot</span>
+                  <strong class="ok">0.381 s → 0.855 s</strong>
                 </li>
               </ul>
             </div>
@@ -599,14 +605,14 @@
                     <td>LIBERO-Pro (3-Seed, N=231): <code>&pi;<sub>0.5</sub></code></td>
                     <td>40.83%</td>
                     <td>41.27%</td>
-                    <td>41.05% <small>&pm;3.55</small></td>
+                    <td>41.05% <small>&pm;3.56</small></td>
                     <td>270.0 (0.00)</td>
                   </tr>
                   <tr class="row-ours">
                     <td><strong>LIBERO-Pro (3-Seed): +EvoRobot</strong></td>
                     <td><strong>48.33%</strong></td>
                     <td><strong>44.61%</strong></td>
-                    <td><strong>46.47%</strong> <small>&pm;1.01</small></td>
+                    <td><strong>46.47%</strong> <small>&pm;1.02</small></td>
                     <td><strong>264.8 (0.84)</strong></td>
                   </tr>
                   <tr>
@@ -628,7 +634,7 @@
             </div>
 
             <div class="stat-panel">
-              <h3 data-en="LIBERO-Plus 7-Dimension OOD &amp; Real-Time Efficiency" data-zh="LIBERO-Plus 七维分布外泛化与单卡实时效率">LIBERO-Plus 7-Dim OOD &amp; Real-Time Efficiency</h3>
+              <h3 data-en="LIBERO-Plus OOD &amp; LIBERO-Pro latency" data-zh="LIBERO-Plus 分布外泛化与 LIBERO-Pro 单卡耗时">LIBERO-Plus OOD &amp; LIBERO-Pro latency</h3>
               <div class="ability-list">
                 <div class="ability-item">
                   <div class="ability-meta"><span>Robot Initial State OOD (25.0% &rarr; <strong>68.8%</strong>)</span><strong class="ok">+43.75 pp</strong></div>
@@ -649,12 +655,12 @@
               </div>
               <ul class="audit-list" style="margin-top: 18px;">
                 <li>
-                  <span data-en="Co-resident single RTX 4090 latency" data-zh="单卡 RTX 4090 共驻推理耗时">Co-resident single RTX 4090 latency</span>
-                  <strong class="ok">46.6 s/ep (9–20&times; faster than cloud)</strong>
+                  <span data-en="LIBERO-Pro · π₀.₅ on one RTX 4090" data-zh="LIBERO-Pro · π₀.₅ 单卡 RTX 4090">LIBERO-Pro · π₀.₅ on one RTX 4090</span>
+                  <strong class="ok">27.2 → 46.6 s/ep</strong>
                 </li>
                 <li>
                   <span data-en="OOD wins requiring 0 LLM calls" data-zh="零大模型调用直接完成的胜出比例">OOD wins requiring 0 LLM calls</span>
-                  <strong class="ok">57.4% (62 / 108 episodes)</strong>
+                  <strong class="ok">57.4% (62 / 108 wins)</strong>
                 </li>
                 <li>
                   <span data-en="Proprioceptive failure monitor recall" data-zh="本体感知监控器失败检出召回率">Proprioceptive failure monitor recall</span>
@@ -666,8 +672,8 @@
 
           <figure class="paper-figure" style="margin-top: 24px; margin-bottom: 0;">
             <img src="assets/images/robot_evolution_frontier.png" alt="EvoRobot self-evolution ladder and latency-accuracy frontier" class="zoomable" />
-            <figcaption data-en="Figure 4. Embodied Robotics (EvoRobot): (a) 3D Set-of-Mark multi-turn skills + Stage 3 counterfactual evolution monotonically improve LIBERO-Pro OOD success while reducing steps and interventions; (b) Local co-resident execution runs 9×–20× faster than multi-turn cloud coding harnesses while transferring zero-shot from π0.5 to OpenVLA-7B-OFT." data-zh="图 4. 具身操作（EvoRobot）：(a) 3D Set-of-Mark 多轮技能与阶段三反事实进化在提升成功率的同时持续减少步数与干预次数；(b) 单卡本地共驻运行比云端多轮代码智能体快 9–20 倍，并支持从 π0.5 到 OpenVLA-OFT 的零样本迁移。">
-              <strong>Figure 4.</strong> Embodied Robotics (<strong>EvoRobot</strong>): (a) 3D Set-of-Mark multi-turn skills + Stage 3 counterfactual evolution monotonically improve LIBERO-Pro OOD success while reducing steps and interventions; (b) Local co-resident execution runs 9&times;–20&times; faster than cloud coding harnesses while transferring zero-shot from <code>&pi;<sub>0.5</sub></code> to <code>OpenVLA-7B-OFT</code>.
+            <figcaption data-en="Figure 4. On LIBERO-Pro (seed 0), π₀.₅ macro success rose from 44.03% after offline training to 45.14% after paired replay. The latency plot includes published cloud results measured under different conditions." data-zh="图 4. LIBERO-Pro 种子 0 的 π₀.₅ 宏平均成功率从离线学习后的 44.03% 升至配对回放后的 45.14%。耗时图中的云端结果来自不同条件下的公开评测。">
+              <strong>Figure 4.</strong> On LIBERO-Pro (seed 0), π<sub>0.5</sub> macro success rose from 44.03% after offline training to 45.14% after paired replay. The latency plot includes published cloud results measured under different conditions.
             </figcaption>
           </figure>
         </div>
@@ -693,14 +699,14 @@
                     <td><code>Seed-3B-RL</code></td>
                     <td>91.43%</td>
                     <td><strong>95.71%</strong></td>
-                    <td><span class="delta-inline">+4.28 (-50% err)</span> · 11.7%</td>
+                    <td><span class="delta-inline">+4.29 (-50% err)</span> · 11.7%</td>
                   </tr>
                   <tr class="row-ours">
                     <td><strong>ALFWorld</strong> (Unseen 134)</td>
                     <td><code>Seed-3B-RL</code></td>
                     <td>91.79%</td>
                     <td><strong>95.52%</strong></td>
-                    <td><span class="delta-inline">+3.73 (-45% err)</span> · 10.2%</td>
+                    <td><span class="delta-inline">+3.73 (-45.5% err)</span> · 10.2%</td>
                   </tr>
                   <tr>
                     <td><strong>WebShop</strong> (Full 500, Score)</td>
@@ -728,7 +734,7 @@
                     <td><code>ZeroSearch-7B</code></td>
                     <td>38.33 / 45.32</td>
                     <td><strong>42.67 / 49.57</strong></td>
-                    <td><span class="delta-inline">+4.34 / +4.25</span> · 18.0%</td>
+                    <td><span class="delta-inline">+4.33 / +4.25</span> · 18.0%</td>
                   </tr>
                   <tr>
                     <td><strong>HotpotQA</strong> (100 Split, 7B <em>G<sub>&phi;<sub>1</sub></sub></em>)</td>
@@ -754,7 +760,7 @@
                 </li>
                 <li>
                   <span data-en="Zero-Shot Transfer to Seed-3B-RL (N=274)" data-zh="零样本迁移至最强专家 Seed-3B-RL">Zero-Shot Transfer to <code>Seed-3B-RL</code></span>
-                  <strong class="ok">+4.28 pp Seen / +3.73 pp Unseen</strong>
+                  <strong class="ok">+4.29 pp Seen / +3.73 pp Unseen</strong>
                 </li>
                 <li>
                   <span data-en="Skill Backbone Scaling (1.5B / 4B / 7B / Llama-8B)" data-zh="技能底座跨规模跨家族通用性 (1.5B~8B)">Skill Backbone Scaling (1.5B &rarr; Llama-3.1-8B)</span>
@@ -762,7 +768,7 @@
                 </li>
                 <li>
                   <span data-en="Valid JSON &amp; Base-Agent Instruction Follow Rate" data-zh="在线 JSON 合法率与基座指令遵循率">Valid JSON &amp; Instruction Follow Rate</span>
-                  <strong class="ok">100% Valid (1,417 calls) · 89–96% Follow</strong>
+                  <strong class="ok">100% valid (1,417 digital calls) · 89–96% on Search-QA</strong>
                 </li>
               </ul>
             </div>
@@ -1046,7 +1052,7 @@
     <section id="bibtex" class="section">
       <div class="container">
         <div class="two-col-footer">
-          <div class="stack-card">
+          <div class="stack-card" style="min-width: 0;">
             <span class="section-tag" data-en="Unified System &amp; Engineering Highlights" data-zh="跨场景全栈系统工程实现">Unified System &amp; Engineering Highlights</span>
             <h3 data-en="Built End-to-End Across Symbolic, Embodied &amp; Autonomous Driving Stacks" data-zh="打通数字智能体、具身仿真与自动驾驶的全栈闭环工程">Built End-to-End Across Symbolic, Embodied &amp; Autonomous Driving Stacks</h3>
             <div class="chip-grid">
@@ -1061,7 +1067,7 @@
             </div>
           </div>
 
-          <div class="cite-card">
+          <div class="cite-card" style="min-width: 0;">
             <div class="cite-head">
               <span class="section-tag">BibTeX (Research Series)</span>
               <button id="copy-bibtex" class="copy-btn" type="button" data-en="Copy BibTeX" data-zh="复制引用">Copy BibTeX</button>
